@@ -1,0 +1,17 @@
+{
+  "name": "@robotos-workshop/16-system-inspector",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx probe.ts",
+    "inspect": "robotos ui --port 4789",
+    "doctor": "robotos doctor",
+    "topics": "robotos topic list"
+  },
+  "dependencies": {
+    "@robotos-workshop/device-gateway": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4"
+  }
+}

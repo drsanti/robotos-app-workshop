@@ -1,0 +1,3 @@
+# 16 — ROBOTOS System Inspector
+
+Both boards. Existing read-only Inspector, not a reimplementation. Ensure the approved robotos CLI is on PATH and all terminals use the same mesh client environment. Run pnpm doctor (ROBOTOS CLI doctor), pnpm topics, pnpm inspect (browser at http://127.0.0.1:4789). In another terminal run pnpm dev to create a named subscriber node. Inspect graph, topic payloads, diagnostics and message timing. Change the probe to count another real topic. Stop the probe and compare graph changes. One serial bridge only; do not open the device port from Inspector. Diagnostics are limited to actually published metrics. Physical verification pending.

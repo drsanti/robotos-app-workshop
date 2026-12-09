@@ -1,7 +1,14 @@
 {
   "name": "robotos-app-workshop",
   "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "scripts": {
-    "dev:poc": "pnpm --filter @robotos-workshop/reference-device-dashboard dev"
+    "doctor": "node tools/doctor.mjs",
+    "test": "node --test packages/device-gateway/test/telemetry.test.mjs",
+    "dev:poc": "pnpm --filter @robotos-workshop/reference-device-dashboard dev",
+    "dev:dashboard": "pnpm --filter @robotos-workshop/04-device-dashboard dev",
+    "dev:charts": "pnpm --filter @robotos-workshop/05-realtime-sensor-charts dev"
   }
 }

@@ -1,0 +1,35 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { createTelemetry } from "../src/state.mjs";
+test("waiting, board capabilities and freshness", () => {
+  let now = 1000;
+  const state = createTelemetry(() => now);
+  assert.equal(state.snapshot().status, "waiting");
+  state.ingest("imu", { acceleration: { x: 1, y: 2, z: 3 } });
+  assert.equal(state.snapshot().imu, null);
+  state.ingest("board", { uuid: "a", hwModel: "ws28p", caps: 20, uptimeNs: "2000000000" });
+  state.ingest("battery", { pct: 88, mv: 4000 });
+  state.ingest("imu", { acceleration: { x: 1, y: 2, z: 3 }, angularVelocity: { x: 0, y: 0, z: 0 } });
+  state.ingest("mic", { rms: 100 });
+  assert.deepEqual(state.snapshot().imu.acceleration, [1, 2, 3]);
+  assert.equal(state.snapshot().mic, null);
+  assert.equal(state.snapshot().board.uptimeSeconds, 2);
+  assert.equal(state.snapshot().battery.percent, 88);
+  now += 11000;
+  assert.equal(state.snapshot().status, "stale");
+  assert.equal(state.snapshot().imuRateHz, 0);
+  state.ingest("board", { uuid: "b", hwModel: "es3c28p", caps: 19 });
+  assert.equal(state.snapshot().imu, null);
+  assert.equal(state.snapshot().battery, null);
+  state.ingest("mic", { rms: 32767, peak: 32767, clipped: false });
+  assert.equal(state.snapshot().mic.dbfs, 0);
+});
+test("unavailable and invalid values are not fabricated", () => {
+  const state = createTelemetry(() => 1000);
+  state.ingest("board", { uuid: "m", caps: 18 });
+  state.ingest("battery", { pct: 999 });
+  state.ingest("mic", { rms: 0 });
+  assert.equal(state.snapshot().battery.percent, null);
+  assert.equal(state.snapshot().mic.dbfs, null);
+  assert.equal(state.snapshot().board.firmware, null);
+});

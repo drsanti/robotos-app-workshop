@@ -1,0 +1,21 @@
+{
+  "name": "@robotos-workshop/device-gateway",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./sdk": "./src/sdk.ts",
+    "./server": "./src/server.ts",
+    "./types": "./src/types.ts",
+    "./state": "./src/state.mjs"
+  },
+  "dependencies": {
+    "protobufjs": "^8.8.1",
+    "ws": "^8"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/ws": "^8",
+    "typescript": "^5.8",
+    "tsx": "^4"
+  }
+}

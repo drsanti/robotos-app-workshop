@@ -1,0 +1,18 @@
+{
+  "name": "@robotos-workshop/03-websocket-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx gateway.ts",
+    "client": "tsx client.ts"
+  },
+  "dependencies": {
+    "@robotos-workshop/device-gateway": "workspace:*",
+    "ws": "^8"
+  },
+  "devDependencies": {
+    "tsx": "^4",
+    "@types/ws": "^8",
+    "@types/node": "^24"
+  }
+}

@@ -1,15 +1,17 @@
 # Status
 
-Initial specification and unverified POC source. No participant release, native SDK/CLI/bridge bundle, dependency lockfile or verified physical POC yet. All 18 applications remain to be implemented and tested. Source baselines inspected: robotos 06cbaf6; firmware workshop a4a1c79. Firmware workshop reports 32/32 hardware boot targets and live trained 4c models in standalone examples, not end-to-end reference image to Next proof.
+Initial specifications plus first implementation batch. No verified participant release or approved native SDK/CLI/bridge bundle yet. Source baselines: robotos 06cbaf6, firmware workshop a4a1c79. Upstream workshop boot/AI evidence is not end-to-end evidence for this repository.
 
 | Phase | Status |
 |---|---|
-| Curriculum, stack, architecture, catalog | Defined |
-| POC candidate source | Initial read-only slice, not executed |
-| Approved shared host distribution and pinned dependencies | Pending |
-| POC physical hardware, commands, AI integration | Not run |
-| 18 projects and solutions | Pending |
-| Clean-room builds, browser and hardware tests | Not run |
-| Classroom dry run / release | Not run |
+| P0 — initial reference POC | Source only, hardware/browser not run |
+| P1 — shared gateway, telemetry state, workspace and doctor | Initial implementation; pure state assertions executed in JS isolate, workspace test/build pending |
+| P2 — examples 01, 02, 03, 04, 05, 16 | Read-only reference implementations committed; dependency install, compilation, physical tests pending |
+| P4 — example 17 | Read-only health monitor reference; pending verification |
+| Remaining projects (06–15, 18) | Pending except above |
+| Student starter/solution split | Pending; current examples contain focused tasks in README |
+| Approved binaries, lockfile, full hardware POC, dry run | Pending |
 
-Known blockers: bridge's canonical AI event path must be verified; prebuilt reference firmware's actual model identity and availability on fresh boards must be checked. Host native SDK/bridge version compatibility not verified. POC requires locally built/approved SDK entry and canonical interfaces. Do not treat project source or upstream test reports as acceptance for this repository.
+The implemented examples require an approved local SDK dist entry, native library, canonical interfaces and one working serial bridge. No private dependencies are distributed here yet. The gateway currently observes BoardInfo, BatteryStatus, IMU and AudioLevel; it has no command API, no authoritative presence integration, and no AI events. The existing POC remains unchanged. Charts use bounded decimated snapshots and health uses a freshness heuristic. No synthetic hardware values.
+
+Pure state checks ran in the authoring JS environment; the committed Node test suite, TypeScript/Next builds and browser/hardware integration have not been executed (no dependency installation/native board access). Known blockers: verify native SDK/bridge/CLI version and public distribution, reference firmware actual model identity, canonical AI path and applicable mic stream, complete lockfile, tests, command ACK handling and full 180-minute dry run. No CI changes.
