@@ -1,0 +1,9 @@
+# Reference device dashboard — initial POC candidate
+
+**Not hardware-tested and not yet a participant lab.** This first read-only slice uses actual canonical BoardInfo and BatteryStatus subscriptions, a long-running Node gateway, Next Route Handler and browser WebSocket. No mock device, no command publisher yet. A received message timestamp is host arrival time, not MCU clock. Recent/stale is a preliminary heuristic; authoritative presence and per-field freshness are still required.
+
+Prerequisites: approved compatible ROBOTOS SDK with built dist/index.js and native FFI, canonical interfaces directory, serial-bridge and actual reference firmware from Workshop 1. See docs/SDK-REFERENCE.md. Do not install an unrelated npm package named robotos. Set the absolute ROBOTOS_SDK_ENTRY and ROBOTOS_INTERFACES paths in the environment; ensure native FFI discovery (ROBOTOS_FFI_LIB if needed), set ROBOTOS_CONNECT=tcp/127.0.0.1:7447 and unset ROBOTOS_LISTEN. Start one bridge in a separate terminal first. Optional ROBOTOS_ROBOT_ID defaults to 01.
+
+From root run pnpm install (dependency ranges are provisional, no frozen lockfile yet). Then pnpm dev:poc or open this folder and pnpm dev. Open http://127.0.0.1:3000 (not localhost for this candidate's strict origin). Gateway uses fixed loopback 3001; stop other processes on those ports. GET /api/device returns actual snapshot or 503. Inspector runs independently via robotos ui on the same mesh.
+
+Next steps for local agent: verify dependency compatibility and build/typecheck; package SDK and scripts for clean-room use; add real IMU/mic subscriptions, presence/per-field freshness, configurable ports, bounded commands and correct ACK handling, physical reconnect, live AI events, HMR and shutdown tests on both boards. Then use this POC to implement all 18 projects. No release claim until evidence is recorded.

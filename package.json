@@ -1,0 +1,7 @@
+{
+  "name": "robotos-app-workshop",
+  "private": true,
+  "scripts": {
+    "dev:poc": "pnpm --filter @robotos-workshop/reference-device-dashboard dev"
+  }
+}
