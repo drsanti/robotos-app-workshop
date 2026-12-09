@@ -6,9 +6,10 @@
   },
   "scripts": {
     "doctor": "node tools/doctor.mjs",
-    "test": "node --test packages/device-gateway/test/telemetry.test.mjs",
+    "test": "node --test packages/device-gateway/test/*.test.mjs",
     "dev:poc": "pnpm --filter @robotos-workshop/reference-device-dashboard dev",
     "dev:dashboard": "pnpm --filter @robotos-workshop/04-device-dashboard dev",
-    "dev:charts": "pnpm --filter @robotos-workshop/05-realtime-sensor-charts dev"
+    "dev:charts": "pnpm --filter @robotos-workshop/05-realtime-sensor-charts dev",
+    "dev:audio": "pnpm --filter @robotos-workshop/07-remote-audio-control dev"
   }
 }

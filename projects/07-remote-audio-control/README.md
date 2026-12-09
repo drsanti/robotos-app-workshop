@@ -1,0 +1,5 @@
+# 07 — Remote audio control
+
+Both reference boards, subject to verified WaveCmd support on the installed image. Initial source candidate, not tested on hardware. Use a single isolated local mesh and the approved reference firmware. Do not run against an unintended board. Open this folder, run pnpm dev and open http://127.0.0.1:3000. Begin at low amplitude. Select 200–1000 Hz, amplitude 0.01–0.15 and 100–500 ms duration, then Play once. Stop requests disable the wave. The backend bounds the command; no free-running tone, arbitrary command payload, automatic retry or claimed MCU ACK. The SDK publish method returns void. The API returns 202 submitted, not confirmed. Verify actual output on hardware.
+
+Learning task: trace app/page.tsx → app/api/audio/route.ts → shared gateway → canonical WaveCmd topic. Extend the validation/feedback UI, not firmware. Open robotos ui to inspect the command topic. Before use in class verify the firmware wave path, bounded duration, stop and command ACK correlation; current code intentionally does not associate unrelated ACKs with an HTTP request. The developer must complete physical tests before releasing this lab.

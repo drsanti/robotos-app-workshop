@@ -6,7 +6,7 @@ Workshop 2 of the ROBOTOS Developer Workshop Series: a standalone, three-hour ha
 
 Use WS28P and ES3C28P with the exact approved prebuilt reference firmware from the [Firmware Workshop](https://github.com/drsanti/robotos-firmware-workshop). No ESP-IDF installation, firmware coding, firmware compilation or model training is required for participants. Students write backend and frontend application code using the existing ROBOTOS SDK.
 
-**Status: curriculum and engineering preparation; not yet a verified participant release.**
+**Status: initial implementation; not yet a verified participant release.** Eight example sources and shared gateway are available. See [local development](docs/LOCAL-DEVELOPMENT.md) and [status](docs/STATUS.md).
 
 - [Getting started](GETTING-STARTED.md)
 - [180-minute workshop](WORKSHOP.md)

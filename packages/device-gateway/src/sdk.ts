@@ -2,8 +2,10 @@ import { isAbsolute, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import protobuf from "protobufjs";
 import type { StreamKind } from "./types";
+import type { WaveCommand } from "./audio.mjs";
 interface NativeNode {
   createSubscriber(topic: string, type: protobuf.Type): { onMessage(cb: (data: unknown) => void): void };
+  createPublisher(topic: string, type: protobuf.Type): { publish(message: unknown): void };
   close(): Promise<void>;
 }
 export async function openSdk(name: string) {
@@ -23,8 +25,14 @@ export async function openSdk(name: string) {
     imu: ["sensor/imu", sensors.lookupType("robotos.sensor.v1.Imu")],
     mic: ["audio/mic/level", serial.lookupType("robotos.serial.v1.AudioLevel")]
   };
+  let wavePublisher: ReturnType<NativeNode["createPublisher"]> | undefined;
   return {
     robot,
+    prepareWave() { wavePublisher ??= node.createPublisher(`/robot/${robot}/effect/wave/cmd`, serial.lookupType("robotos.serial.v1.WaveCmd")); },
+    publishWave(command: WaveCommand) {
+      if (!wavePublisher) throw new Error("Audio publisher not enabled");
+      wavePublisher.publish(command); // SDK returns void; only local middleware acceptance is known.
+    },
     subscribe(kind: StreamKind, callback: (data: unknown) => void) {
       const [topic, schema] = routes[kind];
       return node.createSubscriber(`/robot/${robot}/${topic}`, schema).onMessage(callback);
