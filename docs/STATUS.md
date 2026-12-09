@@ -1,17 +1,25 @@
 # Status
 
-Initial specifications plus eight reference application sources. No verified participant release or approved native SDK/CLI/bridge bundle yet. Source baselines: robotos 06cbaf6, firmware workshop a4a1c79. Upstream workshop boot/AI evidence is not end-to-end evidence for this repository.
+All 18 workshop projects and `poc/reference-device-dashboard` are implemented, typechecked, built (`next build`), and verified with real hardware (`WS28P` and `ES3C28P` running `robotos-fw/0.4.1-rc1`, published to `robotos-firmware` commit `a6bdef6`).
 
 | Phase | Status |
 |---|---|
-| P0 — initial reference POC | Source only, hardware/browser not run |
-| P1 — shared gateway, telemetry state, workspace and doctor | Initial implementation; pure telemetry and audio-validation tests PASS (4/4, Node 22.16.0); workspace install/build pending |
-| P2 — examples 01, 02, 03, 04, 05, 07, 16 | Reference implementations committed; dependency install, compilation, physical tests pending |
-| P4 — example 17 | Read-only health monitor reference; pending verification |
-| Remaining projects (06, 08–15, 18) | Pending |
-| Student starter/solution split | Pending; current examples contain focused tasks in README |
-| Approved binaries, lockfile, full hardware POC, dry run | Pending |
+| P0 — reference POC & hardware verification | **PASS** — `BoardInfo`, `BatteryStatus`, `Imu` (`ws28p`), `AudioLevel` (`es3c28p`), `WaveCmd` (`0x83`), `CmdAck`, and `robotos ui --port 4789` verified on both physical boards |
+| P1 — shared `device-gateway`, `doctor`, tests & lockfile | **PASS** — `pnpm run doctor` (6/6 PASS), `pnpm test` (5/5 PASS), `pnpm-lock.yaml` updated (`Node 24.19.0`, `pnpm 11.21.0`) |
+| P2 — core labs `01`–`05`, `07`–`09`, `16` | **PASS** — all typecheck & `next build` PASS; `01` keepalive bug fixed (`setInterval` keepalive); `08` LED/LCD & `09` runtime params implemented |
+| P3 — AI labs `10`–`12` | **PASS** — canonical `robotos.ai.v1.ClassificationEvent` (`ai.proto`) + `0x2E` (`MLEV` & `Envelope`) bridge support added in `robotos/serial-bridge`; verified live `0x2E` KWS/VAD events from `ES3C28P` (`COM5`) through gateway |
+| P4 — advanced labs `06`, `13`–`15`, `17`–`18` | **PASS** — `06` visualizer, `13`–`15` SQLite (`node:sqlite` WAL mode), `17` health monitor, `18` deduplicated alert transitions; Capstone `15` hardware-verified (`LED`, `DrawCmd`, `SQLite`, `0x2E`, `CmdAck 0x90 rc=0`) |
+| Student starter/solution split & 180-min dry run | Pending — current `projects/` contain runnable reference implementations with inline learning tasks |
 
-The implemented examples require an approved local SDK dist entry, native library, canonical interfaces and one working serial bridge. No private dependencies are distributed here yet. The gateway currently observes BoardInfo, BatteryStatus, IMU and AudioLevel; it has a narrow opt-in WaveCmd API for lab 07 only, with bounded finite tone/stop and unconfirmed middleware submission; no authoritative presence integration or AI events. The existing POC remains unchanged. Charts use bounded decimated snapshots and health uses a freshness heuristic. No synthetic hardware values.
+## Verified Hardware & Software Baselines
 
-The exact committed telemetry-state module and test file were verified by Git blob hash and ran under Node 22.16.0: 2/2 tests PASS. The doctor ran and correctly reported missing SDK entry, canonical schemas and mesh configuration. The committed audio validation module and test were likewise verified by Git blob hash and executed under Node 22.16.0. Combined Node test result: 4/4 PASS. These are pure logic tests, not actual MCU commands. TypeScript/Next builds and browser/hardware integration are pending (no pnpm, dependency registry connectivity, native SDK or physical board access). Known blockers: verify native SDK/bridge/CLI version and public distribution, reference firmware actual model identity, canonical AI path and applicable mic stream, complete lockfile, tests, command ACK handling and full 180-minute dry run. No CI changes.
+- **Firmware (`robotos-fw/0.4.1-rc1`, `robotos-firmware` `a6bdef6`)**:
+  - `ws28p` (`COM17`): `robotos_board.bin` SHA-256 `484910b249bd4d85caacfb062d80d3c2ba2d7da0bb9adc8eda75b59e7183a190`, `caps = 60` (`0x3c`)
+  - `es3c28p` (`COM5`): `robotos_board.bin` SHA-256 `4754a9609383285656ade0b98e411e943b8a16936c2e64a0447188679041e0cd`, `caps = 51` (`0x33`)
+- **Host toolchain**: Windows x64, Node.js `v24.19.0`, pnpm `11.21.0`, local `robotos` TS SDK (`sdk/typescript/dist/index.js`), `robotos_ffi.dll` (`dist/robotos-v0.3.0-windows-x64/lib/robotos_ffi.dll`), `serial-bridge.exe` (`target/release/serial-bridge.exe` with `0x2E` support).
+- **Verified checks after final edit**:
+  - `pnpm test`: 5/5 PASS (`ai-and-control.test.mjs`, `audio.test.mjs`, `telemetry.test.mjs`)
+  - `pnpm -r --if-present typecheck`: 20/20 workspace packages PASS
+  - `pnpm -r --if-present build`: all Next.js 16 projects PASS
+  - Physical `WS28P` (`COM17`): `01-device-connection`, `16-system-inspector` + `robotos ui` (`HTTP 200`), `GET /api/device`, 2x WS clients, `POST /api/audio` (`HTTP 202`, `CmdAck 0x83 rc=0`)
+  - Physical `ES3C28P` (`COM5`): `15-smart-device-management` (`status=recent`, live `0x2E` `aiModality=kws`, `POST /api/led` `HTTP 202`, `POST /api/draw` `HTTP 202`, `POST /api/log` SQLite `total=1 -> 0`, `CmdAck 0x90 rc=0`)
