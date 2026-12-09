@@ -1,0 +1,12 @@
+node_modules/
+.next/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+.env.local
+*.db
+*.db-wal
+*.db-shm
+*.log
+.DS_Store
