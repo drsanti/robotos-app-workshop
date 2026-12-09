@@ -715,6 +715,645 @@ importers:
         specifier: ^5.8
         version: 5.9.3
 
+  solutions/01-device-connection:
+    dependencies:
+      '@robotos-workshop/device-gateway':
+        specifier: workspace:*
+        version: link:../../packages/device-gateway
+    devDependencies:
+      tsx:
+        specifier: ^4
+        version: 4.23.15
+
+  solutions/02-device-rest-api:
+    dependencies:
+      '@robotos-workshop/device-gateway':
+        specifier: workspace:*
+        version: link:../../packages/device-gateway
+      next:
+        specifier: '16'
+        version: 16.5.1(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: '19'
+        version: 19.3.1
+      react-dom:
+        specifier: '19'
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@tailwindcss/postcss':
+        specifier: ^4
+        version: 4.3.5
+      '@types/node':
+        specifier: ^24
+        version: 24.19.4
+      '@types/react':
+        specifier: ^19
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19
+        version: 19.3.0(@types/react@19.3.3)
+      concurrently:
+        specifier: ^9
+        version: 9.2.5
+      tailwindcss:
+        specifier: ^4
+        version: 4.3.5
+      tsx:
+        specifier: ^4
+        version: 4.23.15
+      typescript:
+        specifier: ^5.8
+        version: 5.9.3
+
+  solutions/03-websocket-server:
+    dependencies:
+      '@robotos-workshop/device-gateway':
+        specifier: workspace:*
+        version: link:../../packages/device-gateway
+      ws:
+        specifier: ^8
+        version: 8.23.1
+    devDependencies:
+      '@types/node':
+        specifier: ^24
+        version: 24.19.4
+      '@types/ws':
+        specifier: ^8
+        version: 8.18.2
+      tsx:
+        specifier: ^4
+        version: 4.23.15
+
+  solutions/04-device-dashboard:
+    dependencies:
+      '@robotos-workshop/device-gateway':
+        specifier: workspace:*
+        version: link:../../packages/device-gateway
+      next:
+        specifier: '16'
+        version: 16.5.1(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: '19'
+        version: 19.3.1
+      react-dom:
+        specifier: '19'
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@tailwindcss/postcss':
+        specifier: ^4
+        version: 4.3.5
+      '@types/node':
+        specifier: ^24
+        version: 24.19.4
+      '@types/react':
+        specifier: ^19
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19
+        version: 19.3.0(@types/react@19.3.3)
+      concurrently:
+        specifier: ^9
+        version: 9.2.5
+      tailwindcss:
+        specifier: ^4
+        version: 4.3.5
+      tsx:
+        specifier: ^4
+        version: 4.23.15
+      typescript:
+        specifier: ^5.8
+        version: 5.9.3
+
+  solutions/05-realtime-sensor-charts:
+    dependencies:
+      '@robotos-workshop/device-gateway':
+        specifier: workspace:*
+        version: link:../../packages/device-gateway
+      next:
+        specifier: '16'
+        version: 16.5.1(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: '19'
+        version: 19.3.1
+      react-dom:
+        specifier: '19'
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@tailwindcss/postcss':
+        specifier: ^4
+        version: 4.3.5
+      '@types/node':
+        specifier: ^24
+        version: 24.19.4
+      '@types/react':
+        specifier: ^19
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19
+        version: 19.3.0(@types/react@19.3.3)
+      concurrently:
+        specifier: ^9
+        version: 9.2.5
+      tailwindcss:
+        specifier: ^4
+        version: 4.3.5
+      tsx:
+        specifier: ^4
+        version: 4.23.15
+      typescript:
+        specifier: ^5.8
+        version: 5.9.3
+
+  solutions/06-device-visualizer:
+    dependencies:
+      '@robotos-workshop/device-gateway':
+        specifier: workspace:*
+        version: link:../../packages/device-gateway
+      next:
+        specifier: '16'
+        version: 16.5.1(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: '19'
+        version: 19.3.1
+      react-dom:
+        specifier: '19'
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@tailwindcss/postcss':
+        specifier: ^4
+        version: 4.3.5
+      '@types/node':
+        specifier: ^24
+        version: 24.19.4
+      '@types/react':
+        specifier: ^19
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19
+        version: 19.3.0(@types/react@19.3.3)
+      concurrently:
+        specifier: ^9
+        version: 9.2.5
+      tailwindcss:
+        specifier: ^4
+        version: 4.3.5
+      tsx:
+        specifier: ^4
+        version: 4.23.15
+      typescript:
+        specifier: ^5.8
+        version: 5.9.3
+
+  solutions/07-remote-audio-control:
+    dependencies:
+      '@robotos-workshop/device-gateway':
+        specifier: workspace:*
+        version: link:../../packages/device-gateway
+      next:
+        specifier: '16'
+        version: 16.5.1(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: '19'
+        version: 19.3.1
+      react-dom:
+        specifier: '19'
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@tailwindcss/postcss':
+        specifier: ^4
+        version: 4.3.5
+      '@types/node':
+        specifier: ^24
+        version: 24.19.4
+      '@types/react':
+        specifier: ^19
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19
+        version: 19.3.0(@types/react@19.3.3)
+      concurrently:
+        specifier: ^9
+        version: 9.2.5
+      tailwindcss:
+        specifier: ^4
+        version: 4.3.5
+      tsx:
+        specifier: ^4
+        version: 4.23.15
+      typescript:
+        specifier: ^5.8
+        version: 5.9.3
+
+  solutions/08-led-lcd-control:
+    dependencies:
+      '@robotos-workshop/device-gateway':
+        specifier: workspace:*
+        version: link:../../packages/device-gateway
+      next:
+        specifier: '16'
+        version: 16.5.1(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: '19'
+        version: 19.3.1
+      react-dom:
+        specifier: '19'
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@tailwindcss/postcss':
+        specifier: ^4
+        version: 4.3.5
+      '@types/node':
+        specifier: ^24
+        version: 24.19.4
+      '@types/react':
+        specifier: ^19
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19
+        version: 19.3.0(@types/react@19.3.3)
+      concurrently:
+        specifier: ^9
+        version: 9.2.5
+      tailwindcss:
+        specifier: ^4
+        version: 4.3.5
+      tsx:
+        specifier: ^4
+        version: 4.23.15
+      typescript:
+        specifier: ^5.8
+        version: 5.9.3
+
+  solutions/09-device-parameters:
+    dependencies:
+      '@robotos-workshop/device-gateway':
+        specifier: workspace:*
+        version: link:../../packages/device-gateway
+      next:
+        specifier: '16'
+        version: 16.5.1(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: '19'
+        version: 19.3.1
+      react-dom:
+        specifier: '19'
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@tailwindcss/postcss':
+        specifier: ^4
+        version: 4.3.5
+      '@types/node':
+        specifier: ^24
+        version: 24.19.4
+      '@types/react':
+        specifier: ^19
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19
+        version: 19.3.0(@types/react@19.3.3)
+      concurrently:
+        specifier: ^9
+        version: 9.2.5
+      tailwindcss:
+        specifier: ^4
+        version: 4.3.5
+      tsx:
+        specifier: ^4
+        version: 4.23.15
+      typescript:
+        specifier: ^5.8
+        version: 5.9.3
+
+  solutions/10-motion-ai-dashboard:
+    dependencies:
+      '@robotos-workshop/device-gateway':
+        specifier: workspace:*
+        version: link:../../packages/device-gateway
+      next:
+        specifier: '16'
+        version: 16.5.1(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: '19'
+        version: 19.3.1
+      react-dom:
+        specifier: '19'
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@tailwindcss/postcss':
+        specifier: ^4
+        version: 4.3.5
+      '@types/node':
+        specifier: ^24
+        version: 24.19.4
+      '@types/react':
+        specifier: ^19
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19
+        version: 19.3.0(@types/react@19.3.3)
+      concurrently:
+        specifier: ^9
+        version: 9.2.5
+      tailwindcss:
+        specifier: ^4
+        version: 4.3.5
+      tsx:
+        specifier: ^4
+        version: 4.23.15
+      typescript:
+        specifier: ^5.8
+        version: 5.9.3
+
+  solutions/11-speech-ai-dashboard:
+    dependencies:
+      '@robotos-workshop/device-gateway':
+        specifier: workspace:*
+        version: link:../../packages/device-gateway
+      next:
+        specifier: '16'
+        version: 16.5.1(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: '19'
+        version: 19.3.1
+      react-dom:
+        specifier: '19'
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@tailwindcss/postcss':
+        specifier: ^4
+        version: 4.3.5
+      '@types/node':
+        specifier: ^24
+        version: 24.19.4
+      '@types/react':
+        specifier: ^19
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19
+        version: 19.3.0(@types/react@19.3.3)
+      concurrently:
+        specifier: ^9
+        version: 9.2.5
+      tailwindcss:
+        specifier: ^4
+        version: 4.3.5
+      tsx:
+        specifier: ^4
+        version: 4.23.15
+      typescript:
+        specifier: ^5.8
+        version: 5.9.3
+
+  solutions/12-ai-action-mapping:
+    dependencies:
+      '@robotos-workshop/device-gateway':
+        specifier: workspace:*
+        version: link:../../packages/device-gateway
+      next:
+        specifier: '16'
+        version: 16.5.1(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: '19'
+        version: 19.3.1
+      react-dom:
+        specifier: '19'
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@tailwindcss/postcss':
+        specifier: ^4
+        version: 4.3.5
+      '@types/node':
+        specifier: ^24
+        version: 24.19.4
+      '@types/react':
+        specifier: ^19
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19
+        version: 19.3.0(@types/react@19.3.3)
+      concurrently:
+        specifier: ^9
+        version: 9.2.5
+      tailwindcss:
+        specifier: ^4
+        version: 4.3.5
+      tsx:
+        specifier: ^4
+        version: 4.23.15
+      typescript:
+        specifier: ^5.8
+        version: 5.9.3
+
+  solutions/13-sensor-data-logger:
+    dependencies:
+      '@robotos-workshop/device-gateway':
+        specifier: workspace:*
+        version: link:../../packages/device-gateway
+      next:
+        specifier: '16'
+        version: 16.5.1(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: '19'
+        version: 19.3.1
+      react-dom:
+        specifier: '19'
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@tailwindcss/postcss':
+        specifier: ^4
+        version: 4.3.5
+      '@types/node':
+        specifier: ^24
+        version: 24.19.4
+      '@types/react':
+        specifier: ^19
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19
+        version: 19.3.0(@types/react@19.3.3)
+      concurrently:
+        specifier: ^9
+        version: 9.2.5
+      tailwindcss:
+        specifier: ^4
+        version: 4.3.5
+      tsx:
+        specifier: ^4
+        version: 4.23.15
+      typescript:
+        specifier: ^5.8
+        version: 5.9.3
+
+  solutions/14-historical-analytics:
+    dependencies:
+      '@robotos-workshop/device-gateway':
+        specifier: workspace:*
+        version: link:../../packages/device-gateway
+      next:
+        specifier: '16'
+        version: 16.5.1(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: '19'
+        version: 19.3.1
+      react-dom:
+        specifier: '19'
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@tailwindcss/postcss':
+        specifier: ^4
+        version: 4.3.5
+      '@types/node':
+        specifier: ^24
+        version: 24.19.4
+      '@types/react':
+        specifier: ^19
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19
+        version: 19.3.0(@types/react@19.3.3)
+      concurrently:
+        specifier: ^9
+        version: 9.2.5
+      tailwindcss:
+        specifier: ^4
+        version: 4.3.5
+      tsx:
+        specifier: ^4
+        version: 4.23.15
+      typescript:
+        specifier: ^5.8
+        version: 5.9.3
+
+  solutions/15-smart-device-management:
+    dependencies:
+      '@robotos-workshop/device-gateway':
+        specifier: workspace:*
+        version: link:../../packages/device-gateway
+      next:
+        specifier: '16'
+        version: 16.5.1(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: '19'
+        version: 19.3.1
+      react-dom:
+        specifier: '19'
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@tailwindcss/postcss':
+        specifier: ^4
+        version: 4.3.5
+      '@types/node':
+        specifier: ^24
+        version: 24.19.4
+      '@types/react':
+        specifier: ^19
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19
+        version: 19.3.0(@types/react@19.3.3)
+      concurrently:
+        specifier: ^9
+        version: 9.2.5
+      tailwindcss:
+        specifier: ^4
+        version: 4.3.5
+      tsx:
+        specifier: ^4
+        version: 4.23.15
+      typescript:
+        specifier: ^5.8
+        version: 5.9.3
+
+  solutions/16-system-inspector:
+    dependencies:
+      '@robotos-workshop/device-gateway':
+        specifier: workspace:*
+        version: link:../../packages/device-gateway
+    devDependencies:
+      tsx:
+        specifier: ^4
+        version: 4.23.15
+
+  solutions/17-mcu-health-monitor:
+    dependencies:
+      '@robotos-workshop/device-gateway':
+        specifier: workspace:*
+        version: link:../../packages/device-gateway
+      next:
+        specifier: '16'
+        version: 16.5.1(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: '19'
+        version: 19.3.1
+      react-dom:
+        specifier: '19'
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@tailwindcss/postcss':
+        specifier: ^4
+        version: 4.3.5
+      '@types/node':
+        specifier: ^24
+        version: 24.19.4
+      '@types/react':
+        specifier: ^19
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19
+        version: 19.3.0(@types/react@19.3.3)
+      concurrently:
+        specifier: ^9
+        version: 9.2.5
+      tailwindcss:
+        specifier: ^4
+        version: 4.3.5
+      tsx:
+        specifier: ^4
+        version: 4.23.15
+      typescript:
+        specifier: ^5.8
+        version: 5.9.3
+
+  solutions/18-system-observability:
+    dependencies:
+      '@robotos-workshop/device-gateway':
+        specifier: workspace:*
+        version: link:../../packages/device-gateway
+      next:
+        specifier: '16'
+        version: 16.5.1(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: '19'
+        version: 19.3.1
+      react-dom:
+        specifier: '19'
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@tailwindcss/postcss':
+        specifier: ^4
+        version: 4.3.5
+      '@types/node':
+        specifier: ^24
+        version: 24.19.4
+      '@types/react':
+        specifier: ^19
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19
+        version: 19.3.0(@types/react@19.3.3)
+      concurrently:
+        specifier: ^9
+        version: 9.2.5
+      tailwindcss:
+        specifier: ^4
+        version: 4.3.5
+      tsx:
+        specifier: ^4
+        version: 4.23.15
+      typescript:
+        specifier: ^5.8
+        version: 5.9.3
+
 packages:
 
   '@alloc/quick-lru@5.3.0':

@@ -1,0 +1,14 @@
+{
+  "name": "@robotos-workshop/sol-01-device-connection",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx main.ts"
+  },
+  "dependencies": {
+    "@robotos-workshop/device-gateway": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@robotos-workshop/sol-15-smart-device-management",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently --kill-others \"tsx gateway.ts\" \"next dev --hostname 127.0.0.1 --port 3000\"",
+    "build": "next build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16",
+    "react": "19",
+    "react-dom": "19",
+    "@robotos-workshop/device-gateway": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@tailwindcss/postcss": "^4",
+    "tailwindcss": "^4",
+    "typescript": "^5.8",
+    "tsx": "^4",
+    "concurrently": "^9"
+  }
+}

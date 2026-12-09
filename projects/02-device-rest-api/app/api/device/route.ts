@@ -1,14 +1,14 @@
-import type { Snapshot } from "@robotos-workshop/device-gateway/types";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+
 export async function GET() {
-  try {
-    const r = await fetch("http://127.0.0.1:3001/snapshot", { cache: "no-store", signal: AbortSignal.timeout(2000) });
-    if (!r.ok) throw new Error("Gateway unavailable");
-    const snapshot = await r.json() as Snapshot;
-    // Learning task: return an additional validated field from the snapshot.
-    return Response.json(snapshot, { headers: { "Cache-Control": "no-store" } });
-  } catch {
-    return Response.json({ error: "Device gateway unavailable" }, { status: 503 });
-  }
+  // TODO(student): Fetch http://127.0.0.1:3001/snapshot with cache: "no-store" and AbortSignal.timeout(2000),
+  // validate the Snapshot payload, and return Response.json(snapshot) (or 503 when gateway is unavailable).
+  return Response.json(
+    {
+      status: "not_implemented",
+      message: "TODO(student): implement GET /api/device forwarding to http://127.0.0.1:3001/snapshot"
+    },
+    { status: 501, headers: { "Cache-Control": "no-store" } }
+  );
 }

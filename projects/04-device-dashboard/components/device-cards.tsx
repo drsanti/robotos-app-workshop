@@ -1,15 +1,21 @@
 import type { Snapshot } from "@robotos-workshop/device-gateway/types";
+
 export function DeviceCards({ snapshot }: { snapshot: Snapshot | null }) {
-  const show = (v: string | number | null | undefined, suffix = "") => v == null ? "Unavailable" : `${v}${suffix}`;
-  const cards = [
-    ["Board", show(snapshot?.board?.model)],
-    ["Firmware", show(snapshot?.board?.firmware)],
-    ["Battery", show(snapshot?.battery?.percent, "%")],
-    ["Reported uptime", show(snapshot?.board?.uptimeSeconds == null ? null : Math.floor(snapshot.board.uptimeSeconds), " s")]
-  ];
-  return <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Last received device information">
-    {cards.map(([label, value]) => <article key={label} className="rounded-xl border border-slate-200 bg-white p-5">
-      <h2 className="text-sm text-slate-500">{label}</h2><p className="mt-2 break-words text-xl font-semibold">{value}</p>
-    </article>)}
-  </section>;
+  const board = snapshot?.board;
+  return (
+    <section className="mt-6 grid gap-4 md:grid-cols-2">
+      <article className="rounded-xl border border-slate-200 bg-white p-5">
+        <h2 className="font-semibold">Board</h2>
+        <p className="mt-2 text-sm text-slate-600">
+          {board ? `${board.model ?? "unknown"} · ${board.firmware ?? "—"} · status=${snapshot?.status}` : "Waiting for BoardInfo..."}
+        </p>
+      </article>
+      <article className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-5">
+        <h2 className="font-semibold text-slate-700">Capability Telemetry (Starter TODO)</h2>
+        <p className="mt-2 text-xs text-slate-600">
+          TODO(student): Display BatteryStatus, IMU axes when <code>(caps &amp; 4) !== 0</code>, and Mic dBFS when <code>(caps &amp; 2) !== 0</code>.
+        </p>
+      </article>
+    </section>
+  );
 }
