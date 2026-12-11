@@ -1,12 +1,12 @@
-# Existing ROBOTOS integration contracts
+# ROBOTOS Integration Contracts
 
-Baseline inspected: [robotos commit 06cbaf6](https://github.com/drsanti/robotos/tree/06cbaf653c945c002ee84f2c070719a6f12bb9c9), [Firmware Workshop commit a4a1c79](https://github.com/drsanti/robotos-firmware-workshop/tree/a4a1c795bd4e5ae04f22556ebe8634d45a0af1cf). Recheck actual approved revisions at implementation. Do not assume latest public host release matches the current firmware.
+Baseline: prebuilt reference firmware **`robotos-fw/0.4.1-rc1` (Protocol v3)** from the public [Firmware Workshop](https://github.com/drsanti/robotos-firmware-workshop) paired with the bundled host SDK and binaries in `.host-bundle`. Do not assume older host or firmware releases match the current protocol.
 
-- [TypeScript SDK](https://github.com/drsanti/robotos/tree/master/sdk/typescript): package name robotos, Node, createSubscriber, createPublisher, onMessage, recv (mutually exclusive with onMessage), async close; native librobotos_ffi via koffi; protobufjs Type loaded from canonical .proto.
-- [Board examples](https://github.com/drsanti/robotos/tree/master/sdk/typescript/examples): board_watch, caps_probe, imu_watch, touch_watch, wave_play, led_fx, param_getset, mic_dump, sfx_compose.
-- [Bridge](https://github.com/drsanti/robotos/blob/master/serial-bridge/src/main.rs), [serial contract](https://github.com/drsanti/robotos/blob/master/docs/embedded/serial-bridge-spec.md).
-- [Inspector](https://github.com/drsanti/robotos/blob/master/docs/ui/inspector-design.md): existing read-only HTTP/SSE UI, CLI `robotos ui --port 4789`; terminal diagnostics `robotos doctor`. Not `doctor --web`.
-- [Web SDK](https://github.com/drsanti/robotos/tree/master/sdk/web): optional demonstration of direct browser Web Serial/BLE, not primary full-stack path.
+- **TypeScript SDK** (`.host-bundle/sdk/index.js`): `Node`, `createSubscriber`, `createPublisher`, `onMessage`, `recv` (mutually exclusive with `onMessage`), `async close`; native `robotos_ffi` via `koffi`; `protobufjs` `Type` loaded from bundled `.proto` files in `.host-bundle/interfaces`.
+- **Board examples** (via `@robotos-workshop/device-gateway`): telemetry subscription (`BoardInfo`, `BatteryStatus`, `Imu`, `AudioLevel`), bounded actuation (`WaveCmd`, LED/LCD), `ParamCmd`/`ParamEvent`, and `0x2E` `ClassificationEvent`.
+- **Bridge** (`.host-bundle/bin/serial-bridge`): UART-to-mesh bridge (`--port auto --baud 921600 --robot-id 01 --cmd-topic all`).
+- **Inspector** (`.host-bundle/bin/robotos`): read-only HTTP/SSE UI via `robotos ui --port 4789`; terminal diagnostics via `robotos doctor`.
+- **Web SDK** (optional): direct browser Web Serial/BLE demonstration, not the primary full-stack path.
 
 | Topic example (robot ID configurable) | Purpose |
 |---|---|

@@ -5,7 +5,7 @@
 Stream live `0x2E` `MLEV` (`robotos.ai.v1.ClassificationEvent`) motion inference results from `ws28p` into a real-time React 19 AI dashboard.
 
 - **Supported Boards:** `ws28p` (IMU + Motion AI model)
-- **Required Firmware:** **`robotos-fw/0.4.1-rc1`** (Protocol `v3`, from `robotos-firmware` `fw/ws28p` or `fw/es3c28p` — older firmware builds are not compatible)
+- **Required Firmware:** **`robotos-fw/0.4.1-rc1`** (Protocol `v3`, prebuilt reference firmware for `ws28p` or `es3c28p` from the public Firmware Workshop — older firmware builds are not compatible)
 - **Hardware / Toolchain:** USB-C data cable, Node.js 24 LTS + `pnpm`. **No ESP-IDF installation is required.**
 
 ### Learning Objectives
