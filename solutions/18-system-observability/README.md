@@ -48,16 +48,18 @@ ESP32-S3          gateway.ts          alerts.ts          observability.tsx
 
 ## 4. Prerequisites (Before Running Any Lab)
 
-1. Install dependencies once from the repository root:
+> **Important:** Always `cd` into this project directory first (`cd solutions/18-system-observability`) before running the commands below.
+
+1. Confirm you are inside `solutions/18-system-observability`, and install dependencies once from the repository root:
    ```bash
-   pnpm install
+   pnpm --dir ../.. install
    ```
-2. Load the ROBOTOS host environment variables (copy and edit the template for your OS):
-   - **Windows PowerShell:** `. .\tools\setup-env.example.ps1`
-   - **macOS / Linux:** `source ./tools/setup-env.example.sh`
+2. Load the ROBOTOS host environment variables from inside this project folder:
+   - **Windows PowerShell:** `. ..\..\tools\setup-env.ps1` *(auto-configures `.host-bundle` paths and adds `serial-bridge` / `robotos` to `PATH`)*
+   - **macOS / Linux:** `source ../../tools/setup-env.example.sh` *(after editing local paths)*
 3. Verify the environment and start `serial-bridge` in a separate terminal (close any other serial monitor or Studio session using the COM/tty port):
    ```bash
-   pnpm run doctor
+   pnpm --dir ../.. run doctor
    ```
 4. *(Optional)* Inspect live mesh traffic in parallel:
    ```bash
