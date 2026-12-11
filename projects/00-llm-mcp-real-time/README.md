@@ -178,11 +178,11 @@ Once your AI client is connected, try these prompts in order while watching your
 - **Tools called:** `led_fx`, `sound_play`
 - **What to observe:** The physical LED lights up, the speaker plays a chime, and your `pnpm dev` terminal prints `[Command ACK]`.
 
-### Exercise 4 — Display Text on the Screen (`es3c28p`)
-> **Prompt:** *"Show 'Hello from MCP!' on the board display and check the current display pages."*
+### Exercise 4 — TFT Screen Drawing & Text (`es3c28p` / `ws28p` TFT)
+> **Prompt:** *"Switch to the HOST page on the 320×240 TFT screen, draw a cyan rectangle and a yellow circle in the body area (y 46–221), and write 'Hello from MCP!' inside it."*
 
-- **Tools called:** `display_text`, `display_pages`
-- **What to observe:** The board LCD updates live.
+- **Tools called:** `display_page`, `display_draw`, `display_text`, `display_pages`
+- **What to observe:** The board's TFT LCD switches to the HOST tab (`320×240`, drawable body `y = 46..221`) and renders the shapes and text in real time.
 
 ### Exercise 5 — Closed-Loop Reasoning
 > **Prompt:** *"Read the current battery and sensor status; if battery is above 20%, pulse the LED green twice, otherwise blink red."*
