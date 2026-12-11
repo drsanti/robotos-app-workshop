@@ -6,7 +6,7 @@ Connect **AI assistants** (**Claude Desktop**, **OpenAI Codex**, **Cursor**, **C
 
 - **Supported Boards:** Both (`ws28p` for IMU/Battery/Button, `es3c28p` for Mic/Audio/LED/Display/Battery)
 - **Required Firmware:** **`robotos-fw/0.4.1-rc1`** (Protocol `v3`)
-- **Hardware / Toolchain:** USB-C data cable, Node.js 24 LTS + `pnpm`, and the platform `.host-bundle` archive (which provides `serial-bridge`, `robotos`, and `robotos-mcp` in `.host-bundle/bin/`, since native binaries are gitignored). **No ESP-IDF or Rust installation is required when using `.host-bundle`.**
+- **Hardware / Toolchain:** USB-C data cable, Node.js 24 LTS + `pnpm`, and `.host-bundle` (run `pnpm --dir ../.. run fetch-bundle` once after `git clone` to download `serial-bridge`, `robotos`, `robotos-mcp`, and SDK files from GitHub Releases). **No ESP-IDF or Rust installation is required.**
 
 ### Learning Objectives
 - Understand how **MCP** exposes physical hardware as structured **Tools**, **Resources**, and **Prompts** over `stdio`.

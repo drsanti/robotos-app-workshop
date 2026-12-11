@@ -6,6 +6,7 @@
   },
   "scripts": {
     "doctor": "node tools/doctor.mjs",
+    "fetch-bundle": "node tools/fetch-bundle.mjs",
     "test": "node --test packages/device-gateway/test/*.test.mjs",
     "dev:poc": "pnpm --filter @robotos-workshop/reference-device-dashboard dev",
     "dev:dashboard": "pnpm --filter @robotos-workshop/04-device-dashboard dev",
