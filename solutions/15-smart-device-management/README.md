@@ -75,14 +75,18 @@ Replace `COM17` (Windows) or `/dev/cu.usbmodem*` (macOS/Linux) with your board's
 ```powershell
 cd solutions\15-smart-device-management
 . ..\..\tools\setup-env.ps1
-serial-bridge --port COM17 --listen tcp/127.0.0.1:7447
+$env:ROBOTOS_LISTEN = "tcp/127.0.0.1:7447"
+Remove-Item Env:ROBOTOS_CONNECT -ErrorAction SilentlyContinue
+serial-bridge --port COM17 --cmd-topic all
 ```
 
 **macOS / Linux (bash / zsh):**
 ```bash
 cd solutions/15-smart-device-management
 source ../../tools/setup-env.example.sh
-serial-bridge --port /dev/cu.usbmodem* --listen tcp/127.0.0.1:7447
+export ROBOTOS_LISTEN="tcp/127.0.0.1:7447"
+unset ROBOTOS_CONNECT
+serial-bridge --port /dev/cu.usbmodem* --cmd-topic all
 ```
 
 ### Step 3 — Terminal 2: Verify Environment & Run This Lab
