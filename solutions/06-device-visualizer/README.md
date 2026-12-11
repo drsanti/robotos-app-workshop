@@ -1,12 +1,105 @@
-# 06 · Device Visualizer
+# 06 — Device Visualizer
 
-Capability-aware real-time device visualizer for both `WS28P` and `ES3C28P`.
+## 1. Project Overview
 
-- **WS28P (`caps & 4`)**: 2D SVG Spirit Level showing accelerometer-derived gravity tilt (`Roll`/`Pitch`) and angular velocity bars (`rad/s`). Explicitly distinguishes gravity tilt from world-frame orientation.
-- **ES3C28P (`caps & 2`)**: Live microphone `dBFS` VU meter with RMS/Peak counts and clip indicator.
+Transform raw 3-axis accelerometer (`ax, ay, az`) and gyroscope (`gx, gy, gz`) telemetry into a live 3D/2D board attitude visualizer.
 
-## Run
-```sh
-pnpm dev
+- **Supported Boards:** `ws28p` (IMU required; `es3c28p` shows capability notice)
+- **Hardware / Toolchain:** USB-C data cable, WS28P or ES3C28P running `robotos-fw/0.4.1-rc1`, Node.js 24 LTS + `pnpm`. **No ESP-IDF installation is required.**
+
+### Learning Objectives
+- Compute pitch and roll angles from 3-axis gravity projection using `atan2`.
+- Understand why gravity acts as an absolute tilt reference when the board is quasi-static.
+- Drive CSS 3D transforms (`rotateX`, `rotateY`) smoothly from live WebSocket telemetry.
+
+## 2. Core Concepts & Theory
+
+### Attitude Estimation from Accelerometer Telemetry
+When a board is stationary or moving slowly, the accelerometer measures Earth's gravity vector (magnitude $\approx 9.81\text{ m/s}^2$):
+- **Pitch & Roll Geometry:**
+  - $\text{roll} = \operatorname{atan2}(a_y, a_z)$
+  - $\text{pitch} = \operatorname{atan2}(-a_x, \sqrt{a_y^2 + a_z^2})$
+- **Why `atan2`?** Unlike `asin`, `atan2` handles all four quadrants cleanly and avoids division-by-zero singularities when the board is vertical.
+- **Dynamic Acceleration Caveat:** Rapid linear shaking introduces non-gravitational acceleration, causing transient tilt spikes unless fused with gyroscope integration.
+
+## 3. Architecture Diagram
+
+### Block Diagram
+
 ```
-Open `http://127.0.0.1:3000`.
+┌──────────────────┐   Mesh (:7447)   ┌─────────────────┐   WS (:3001)     ┌──────────────────┐
+│ WS28P IMU        │ ───────────────► │   gateway.ts    │ ───────────────► │ visualizer.tsx   │
+│ (ax, ay, az, gyr)│                  │                 │                  │ (Pitch/Roll Tilt)│
+└──────────────────┘                  └─────────────────┘                  └──────────────────┘
+```
+
+### Sequence Diagram
+
+```
+WS28P IMU         gateway.ts         use-telemetry.ts       visualizer.tsx
+   |                  |                     |                      |
+   |-- Imu sample --->|-- WS push --------->|-- imuAx/Ay/Az ------>|
+   |                  |                     |                      |-- atan2 tilt
+   |                  |                     |                      |-- animate board
+```
+
+## 4. Prerequisites (Before Running Any Lab)
+
+1. Install dependencies once from the repository root:
+   ```bash
+   pnpm install
+   ```
+2. Load the ROBOTOS host environment variables (copy and edit the template for your OS):
+   - **Windows PowerShell:** `. .\tools\setup-env.example.ps1`
+   - **macOS / Linux:** `source ./tools/setup-env.example.sh`
+3. Verify the environment and start `serial-bridge` in a separate terminal (close any other serial monitor or Studio session using the COM/tty port):
+   ```bash
+   pnpm run doctor
+   ```
+4. *(Optional)* Inspect live mesh traffic in parallel:
+   ```bash
+   robotos ui --port 4789
+   ```
+
+## 5. How to Run
+
+> Running the **reference solution** in `solutions/06-device-visualizer` (student starter is in `projects/06-device-visualizer`).
+
+### Windows (PowerShell)
+```powershell
+cd solutions/06-device-visualizer
+pnpm dev
+# Open http://127.0.0.1:3000 in your browser
+```
+
+### macOS / Linux (bash / zsh)
+```bash
+cd solutions/06-device-visualizer
+pnpm dev
+# Open http://127.0.0.1:3000 in your browser
+```
+
+- Press `Ctrl+C` in the terminal to stop the application cleanly before switching to another lab.
+
+## 6. Source Walkthrough (Self-Study Lab)
+
+This is a **complete runnable self-study lab** — inspect the files below to see how the pattern works end-to-end:
+
+- `components/visualizer.tsx`: Computes pitch/roll from `imuAx`, `imuAy`, `imuAz` and applies CSS 3D perspective transforms to a virtual board card.
+- `hooks/use-telemetry.ts`: Streams live IMU frames from `gateway.ts`.
+
+## 7. Expected Behavior & Output
+
+- Tilting `ws28p` forward, backward, left, or right rotates the on-screen board model in real time alongside numeric pitch/roll readouts.
+
+## 8. Hands-On Experiments
+
+- Tilt the board 45° and compare the displayed pitch/roll angle against a physical reference.
+- Shake the board sharply and observe how linear acceleration briefly disturbs the gravity-only angle estimate.
+
+## 9. Troubleshooting
+
+- **`pnpm run doctor` fails on `ROBOTOS_SDK_ENTRY` / `ROBOTOS_INTERFACES`:** Make sure you sourced `setup-env` in the *same* terminal before running `pnpm dev`.
+- **No telemetry appears:** Confirm `serial-bridge` is running on the correct COM/tty port, no other app owns the port, and run `robotos topic list` or `robotos ui --port 4789` to verify the board is publishing.
+- **Port `3000` or `3001` already in use:** Stop the previous lab with `Ctrl+C` before starting a new one.
+- **Capability shows `N/A`:** Check whether you are using `ws28p` (IMU, no mic/speaker) vs. `es3c28p` (mic/speaker, no IMU).

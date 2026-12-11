@@ -20,3 +20,38 @@ Use WS28P and ES3C28P with the exact approved prebuilt reference firmware from t
 - [Agent implementation instructions](AGENTS.md)
 
 The public participant bundle must be self-contained with approved redistributable tools and pinned dependencies; no private repository access. Prioritize a real-device proof of concept before expanding to all 18 projects.
+
+## Architecture Diagram
+
+### Block Diagram
+
+```
+┌──────────────────┐   USB Serial   ┌─────────────────┐   Mesh (:7447)   ┌─────────────────────┐
+│ ESP32-S3 Board   │ ◄────────────► │  serial-bridge  │ ◄──────────────► │   device-gateway    │
+│ (WS28P / ES3C28P)│   Protobuf/COBS│  (Host Binary)  │   Pub / Sub      │ (Node + TypeScript) │
+└──────────────────┘                └────────┬────────┘                  └──────────┬──────────┘
+                                             │                                      │
+                                             │ :7447                                │ HTTP/WS (:3001)
+                                             ▼                                      ▼
+                                    ┌─────────────────┐                  ┌─────────────────────┐
+                                    │   robotos ui    │                  │ Next.js 16 + React  │
+                                    │ (Inspector:4789)│                  │ App Router (:3000)  │
+                                    └─────────────────┘                  └─────────────────────┘
+```
+
+### Sequence Diagram
+
+```
+ESP32-S3        serial-bridge        ROBOTOS Mesh        device-gateway       Next.js UI
+   |                  |                   |                    |                   |
+   |-- BoardInfo ---->|                   |                    |                   |
+   |-- Imu / Audio -->|                   |                    |                   |
+   |                  |-- Pub protobuf -->|                    |                   |
+   |                  |                   |-- SDK callback --->|                   |
+   |                  |                   |                    |-- WS / REST ----->|
+   |                  |                   |                    |                   |-- render
+   |                  |                   |                    |<- POST command ---|
+   |                  |                   |<- Pub Wave/LedCmd -|                   |
+   |<- Cmd frame -----|<- Sub command ----|                    |                   |
+   |-- CmdAck ------->|------------------>|------------------->|------------------>|
+```

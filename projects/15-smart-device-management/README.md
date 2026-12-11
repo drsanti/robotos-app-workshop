@@ -1,9 +1,113 @@
-# 15 · Smart Device Management (Capstone)
+# 15 — Smart Device Management (Capstone)
 
-Full-stack capstone integrating live WebSocket telemetry, capability-aware device controls (Audio, LED, LCD), AI event visibility, `CmdAck` feedback, and SQLite persistence.
+## 1. Project Overview
 
-## Run
-```sh
-pnpm dev
+Combine telemetry streaming, capability-aware UI, LED/LCD/Audio actuation, parameter tuning, AI event automation, and SQLite logging into one unified capstone console.
+
+- **Supported Boards:** Both (`ws28p`, `es3c28p`)
+- **Hardware / Toolchain:** USB-C data cable, WS28P or ES3C28P running `robotos-fw/0.4.1-rc1`, Node.js 24 LTS + `pnpm`. **No ESP-IDF installation is required.**
+
+### Learning Objectives
+- Integrate all full-stack patterns from Labs 01–14 into a single coherent architecture.
+- Complete the capstone UI integration (`components/capstone-dashboard.tsx`) connecting live state, controls, and persisted logs.
+- Verify end-to-end hardware control + telemetry + persistence on `WS28P` or `ES3C28P`.
+
+## 2. Core Concepts & Theory
+
+### Production Full-Stack IoT Architecture
+A complete device management console balances four concurrent concerns:
+1. **Live Telemetry Plane (WS):** Low-latency sensor & AI event streaming.
+2. **Command Plane (REST + Ack):** Bounded, validated actuation (`/api/led`, `/api/lcd`, `/api/audio`, `/api/param`) with confirmed shadow state.
+3. **Automation Plane:** Rule engine reacting to `ClassificationEvent` frames with cooldowns.
+4. **Persistence Plane (SQLite WAL):** Durable audit trail of telemetry and command/alert history.
+
+## 3. Architecture Diagram
+
+### Block Diagram
+
 ```
-Open `http://127.0.0.1:3000`.
+┌──────────────────┐   Mesh (:7447)   ┌─────────────────┐   WS + REST      ┌──────────────────┐
+│ ESP32-S3 Board   │ ◄──────────────► │   gateway.ts    │ ◄──────────────► │capstone-dashboard│
+│ (Sensors+AI+Act) │  Full Protocol   │ (Hub + Rules)   │                  │ (All-in-One UI)  │
+└──────────────────┘                  └────────┬────────┘                  └──────────────────┘
+                                               │ WAL
+                                               ▼
+                                      ┌─────────────────┐
+                                      │ capstone-db.ts  │
+                                      │ (node:sqlite)   │
+                                      └─────────────────┘
+```
+
+### Sequence Diagram
+
+```
+ESP32-S3          gateway.ts         capstone-db.ts       capstone-dashboard
+   |                  |                    |                      |
+   |-- Telemetry/AI ->|-- INSERT --------->|                      |
+   |                  |-- WS push ------------------------------->|
+   |                  |<- POST /api/led|audio|param --------------|
+   |<- Cmd -----------|                    |                      |
+   |-- CmdAck ------->|------------------>|---------------------->|
+```
+
+## 4. Prerequisites (Before Running Any Lab)
+
+1. Install dependencies once from the repository root:
+   ```bash
+   pnpm install
+   ```
+2. Load the ROBOTOS host environment variables (copy and edit the template for your OS):
+   - **Windows PowerShell:** `. .\tools\setup-env.example.ps1`
+   - **macOS / Linux:** `source ./tools/setup-env.example.sh`
+3. Verify the environment and start `serial-bridge` in a separate terminal (close any other serial monitor or Studio session using the COM/tty port):
+   ```bash
+   pnpm run doctor
+   ```
+4. *(Optional)* Inspect live mesh traffic in parallel:
+   ```bash
+   robotos ui --port 4789
+   ```
+
+## 5. How to Run
+
+> You can also run the complete reference implementation in `solutions/15-smart-device-management` using the exact same commands.
+
+### Windows (PowerShell)
+```powershell
+cd projects/15-smart-device-management
+pnpm dev
+# Open http://127.0.0.1:3000 in your browser
+```
+
+### macOS / Linux (bash / zsh)
+```bash
+cd projects/15-smart-device-management
+pnpm dev
+# Open http://127.0.0.1:3000 in your browser
+```
+
+- Press `Ctrl+C` in the terminal to stop the application cleanly before switching to another lab.
+
+## 6. Coding Task & Source Walkthrough
+
+- **Your task:** Edit `components/capstone-dashboard.tsx` (`TODO(student)` around line 13: wire up the unified live telemetry, control panels, and SQLite log view).
+- **Reference solution:** See `solutions/15-smart-device-management` if you need a working comparison.
+
+- `gateway.ts` & `lib/capstone-db.ts`: Unified gateway hub with SQLite WAL persistence.
+- `app/api/*`: Dedicated routes for `device`, `led`, `lcd`, `audio`, `param`, and `logs`.
+- `components/capstone-dashboard.tsx`: Complete operator console.
+
+## 7. Expected Behavior & Output
+
+- `http://127.0.0.1:3000` provides a single full-stack console to monitor sensors/AI, control LED/LCD/audio, tune parameters, and inspect persisted SQLite logs.
+
+## 8. Hands-On Experiments
+
+- Test all four planes in one session: watch live telemetry, trigger an LED/audio command, update a parameter, and verify the session log in SQLite.
+
+## 9. Troubleshooting
+
+- **`pnpm run doctor` fails on `ROBOTOS_SDK_ENTRY` / `ROBOTOS_INTERFACES`:** Make sure you sourced `setup-env` in the *same* terminal before running `pnpm dev`.
+- **No telemetry appears:** Confirm `serial-bridge` is running on the correct COM/tty port, no other app owns the port, and run `robotos topic list` or `robotos ui --port 4789` to verify the board is publishing.
+- **Port `3000` or `3001` already in use:** Stop the previous lab with `Ctrl+C` before starting a new one.
+- **Capability shows `N/A`:** Check whether you are using `ws28p` (IMU, no mic/speaker) vs. `es3c28p` (mic/speaker, no IMU).

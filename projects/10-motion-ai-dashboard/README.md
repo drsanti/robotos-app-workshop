@@ -1,9 +1,103 @@
-# 10 · Motion AI Dashboard (`WS28P`)
+# 10 — Motion AI Dashboard
 
-Displays canonical `robotos.ai.v1.ClassificationEvent` (`modality=imu`) from `WS28P` over `serial-bridge` -> TS SDK -> Gateway WebSocket. Never fabricates class labels or scores when events are absent.
+## 1. Project Overview
 
-## Run
-```sh
-pnpm dev
+Stream live `0x2E` `MLEV` (`robotos.ai.v1.ClassificationEvent`) motion inference results from `ws28p` into a real-time React 19 AI dashboard.
+
+- **Supported Boards:** `ws28p` (IMU + Motion AI model)
+- **Hardware / Toolchain:** USB-C data cable, WS28P or ES3C28P running `robotos-fw/0.4.1-rc1`, Node.js 24 LTS + `pnpm`. **No ESP-IDF installation is required.**
+
+### Learning Objectives
+- Decode `0x2E` `ClassificationEvent` frames carrying predicted class label, confidence score, and timestamp.
+- Display live gesture/motion classifications alongside raw IMU context.
+- Filter or highlight low-confidence vs. high-confidence predictions cleanly.
+
+## 2. Core Concepts & Theory
+
+### Edge Inference & ClassificationEvent Transport
+Running TinyML / motion classification directly on the ESP32-S3 avoids streaming raw high-rate waveforms to the cloud:
+- **Edge-to-Host Contract (`0x2E MLEV`):** The MCU runs inference locally and emits compact `ClassificationEvent` protobuf messages (`label`, `confidence`, `model_id`).
+- **Confidence Interpretation:** A classifier always outputs a top class, even on ambiguous motion. UIs should display confidence percentages and distinguish uncertain predictions from clear gestures.
+
+## 3. Architecture Diagram
+
+### Block Diagram
+
 ```
-Open `http://127.0.0.1:3000`.
+┌──────────────────┐   0x2E MLEV      ┌─────────────────┐   WS (:3001)     ┌──────────────────┐
+│ WS28P Motion AI  │ ───────────────► │   gateway.ts    │ ───────────────► │  motion-ai.tsx   │
+│ (IMU Classifier) │ ClassificationEv │ (AI Event Feed) │  label + score   │ (Live Class UI)  │
+└──────────────────┘                  └─────────────────┘                  └──────────────────┘
+```
+
+### Sequence Diagram
+
+```
+WS28P AI         serial-bridge        gateway.ts        motion-ai.tsx
+   |                  |                   |                   |
+   |-- 0x2E MLEV ---->|                   |                   |
+   |                  |-- Classification->|                   |
+   |                  |                   |-- WS aiEvent ---->| (show gesture +
+   |                  |                   |                   |  confidence)
+```
+
+## 4. Prerequisites (Before Running Any Lab)
+
+1. Install dependencies once from the repository root:
+   ```bash
+   pnpm install
+   ```
+2. Load the ROBOTOS host environment variables (copy and edit the template for your OS):
+   - **Windows PowerShell:** `. .\tools\setup-env.example.ps1`
+   - **macOS / Linux:** `source ./tools/setup-env.example.sh`
+3. Verify the environment and start `serial-bridge` in a separate terminal (close any other serial monitor or Studio session using the COM/tty port):
+   ```bash
+   pnpm run doctor
+   ```
+4. *(Optional)* Inspect live mesh traffic in parallel:
+   ```bash
+   robotos ui --port 4789
+   ```
+
+## 5. How to Run
+
+> You can also run the complete reference implementation in `solutions/10-motion-ai-dashboard` using the exact same commands.
+
+### Windows (PowerShell)
+```powershell
+cd projects/10-motion-ai-dashboard
+pnpm dev
+# Open http://127.0.0.1:3000 in your browser
+```
+
+### macOS / Linux (bash / zsh)
+```bash
+cd projects/10-motion-ai-dashboard
+pnpm dev
+# Open http://127.0.0.1:3000 in your browser
+```
+
+- Press `Ctrl+C` in the terminal to stop the application cleanly before switching to another lab.
+
+## 6. Coding Task & Source Walkthrough
+
+- **Your task:** Edit `components/motion-ai.tsx` (`TODO(student)` around line 12: render live motion `ClassificationEvent` label, confidence bar, and history).
+- **Reference solution:** See `solutions/10-motion-ai-dashboard` if you need a working comparison.
+
+- `gateway.ts`: Listens for decoded `ClassificationEvent` frames from `serial-bridge` and pushes `aiEvent` over WebSocket.
+- `components/motion-ai.tsx`: Displays the active motion class, confidence meter, and recent event timeline.
+
+## 7. Expected Behavior & Output
+
+- Moving or gesturing with `ws28p` updates the predicted motion class and confidence score live at `http://127.0.0.1:3000`.
+
+## 8. Hands-On Experiments
+
+- Compare `robotos ui --port 4789` AI topic messages with the dashboard event feed to verify zero dropped classifications.
+
+## 9. Troubleshooting
+
+- **`pnpm run doctor` fails on `ROBOTOS_SDK_ENTRY` / `ROBOTOS_INTERFACES`:** Make sure you sourced `setup-env` in the *same* terminal before running `pnpm dev`.
+- **No telemetry appears:** Confirm `serial-bridge` is running on the correct COM/tty port, no other app owns the port, and run `robotos topic list` or `robotos ui --port 4789` to verify the board is publishing.
+- **Port `3000` or `3001` already in use:** Stop the previous lab with `Ctrl+C` before starting a new one.
+- **Capability shows `N/A`:** Check whether you are using `ws28p` (IMU, no mic/speaker) vs. `es3c28p` (mic/speaker, no IMU).
