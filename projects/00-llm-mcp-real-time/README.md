@@ -17,6 +17,8 @@ Connect **AI assistants** (**Claude Desktop**, **OpenAI Codex**, **Cursor**, **C
 
 ## 2. Core Concepts & Theory
 
+> **In-Depth Theory Guide:** For a complete deep dive into MCP history ($M \times N$ problem), JSON-RPC 2.0 lifecycle, Tools vs. Resources vs. Prompts, safety tiers, and LLM-vs-MCU real-time trade-offs, read [**MCP Theory, History & Hardware Architecture**](../../docs/MCP-THEORY-AND-ARCHITECTURE.md).
+
 ### Why MCP + Shared Mesh (`:7447`)?
 Only **one** process can open a USB COM/tty serial port at a time:
 1. **Shared Mesh Mode (Recommended for Classrooms):** `pnpm dev` launches `serial-bridge` on `127.0.0.1:7447` plus a live terminal telemetry monitor (`main.ts`). When Claude Desktop or Codex launches `robotos-mcp`, `robotos-mcp` joins the `:7447` mesh instead of fighting for the USB port—so students can watch every sensor reading and hardware `ACK` in their terminal as the AI acts.
