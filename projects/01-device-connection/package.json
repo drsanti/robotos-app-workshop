@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "tsx main.ts"
+    "dev": "node ../../tools/run-lab.mjs cli main.ts"
   },
   "dependencies": {
     "@robotos-workshop/device-gateway": "workspace:*"

@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "tsx gateway.ts",
+    "dev": "node ../../tools/run-lab.mjs ws-cli",
     "client": "tsx client.ts"
   },
   "dependencies": {

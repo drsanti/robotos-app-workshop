@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "tsx probe.ts",
+    "dev": "node ../../tools/run-lab.mjs cli probe.ts",
     "inspect": "robotos ui --port 4789",
     "doctor": "robotos doctor",
     "topics": "robotos topic list"

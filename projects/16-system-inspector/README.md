@@ -46,101 +46,42 @@ probe.ts / CLI     ROBOTOS Mesh (:7447)     serial-bridge       robotos ui (:478
    | (coexists cleanly without port conflict)                           |
 ```
 
-## 4. Step-by-Step Setup & How to Run (Follow Exactly)
-
-> Complete runnable project in `projects/16-system-inspector`.
+## 4. How to Run (One Command)
 
 > **Before you start:**
 > - Confirm your board is flashed with **`robotos-fw/0.4.1-rc1`** (Protocol `v3`).
 > - Close any ESP-IDF Monitor or RobotOS Studio session using your board's serial port.
-> - **Every new terminal** must load `setup-env` first so `ROBOTOS_*`, `serial-bridge`, and `robotos` are available.
+> - Always `cd` into `projects/16-system-inspector` first.
 
 ### Step 1 — Install Dependencies (Run Once from Repo Root)
 
 ```bash
-cd <repo-root>
 pnpm install
 ```
+- **Why:** Links workspace packages and installs Next.js, React, TypeScript, and `tsx`.
 
-- **Why:** Links workspace packages (`@robotos-workshop/device-gateway`, `projects/*`, `solutions/*`) and installs Next.js, React, TypeScript, and `tsx`.
-- **What you should see:** `Done in ...s` with no unresolved peer/lockfile errors.
+### Step 2 — Run This Lab with One Command
 
-### Step 2 — Terminal 1: Start `serial-bridge` (Keep Running)
-
-Replace `COM17` (Windows) or `/dev/cu.usbmodem*` (macOS/Linux) with your board's actual serial port.
-
-**Windows (PowerShell):**
 ```powershell
-cd projects\16-system-inspector
-. ..\..\tools\setup-env.ps1
-$env:ROBOTOS_LISTEN = "tcp/127.0.0.1:7447"
-Remove-Item Env:ROBOTOS_CONNECT -ErrorAction SilentlyContinue
-serial-bridge --port COM17 --cmd-topic all
-```
-
-**macOS / Linux (bash / zsh):**
-```bash
-cd projects/16-system-inspector
-source ../../tools/setup-env.example.sh
-export ROBOTOS_LISTEN="tcp/127.0.0.1:7447"
-unset ROBOTOS_CONNECT
-serial-bridge --port /dev/cu.usbmodem* --cmd-topic all
-```
-
-- **Why each command:**
-  - `setup-env` puts `serial-bridge` and `robotos` on your `PATH` and points the runtime to `.host-bundle`.
-  - Setting `ROBOTOS_LISTEN="tcp/127.0.0.1:7447"` (and unsetting `ROBOTOS_CONNECT`) makes `serial-bridge` act as the **local mesh host** listening on port `7447`.
-  - `--port COM17 --cmd-topic all` opens UART at `921600 baud`, decodes incoming COBS + Protobuf telemetry onto the mesh, and forwards all host-to-MCU commands (LED, LCD, Wave, Param) back to the board.
-- **What you should see:**
-  ```text
-  serial-bridge: COM17 @ 921600 baud, robot_id=01
-  [stats] frames=... bad=0 ...
-  [mcu] heartbeat seq=...
-  ```
-
-### Step 3 — Terminal 2: Verify Environment & Run This Lab
-
-**Windows (PowerShell):**
-```powershell
-cd projects\16-system-inspector
-. ..\..\tools\setup-env.ps1
-pnpm --dir ../.. run doctor
+cd projects\16-system-inspector   # (macOS/Linux: cd projects/16-system-inspector)
 pnpm dev
 ```
 
-**macOS / Linux (bash / zsh):**
-```bash
-cd projects/16-system-inspector
-source ../../tools/setup-env.example.sh
-pnpm --dir ../.. run doctor
-pnpm dev
-```
+- **What `pnpm dev` does automatically (`tools/run-lab.mjs`):**
+  1. Loads `.host-bundle` environment variables (`ROBOTOS_SDK_ENTRY`, `ROBOTOS_INTERFACES`, `ROBOTOS_FFI_LIB`, and `PATH`).
+  2. Auto-detects your connected ESP32-S3 board and starts `serial-bridge --port auto --cmd-topic all` on `tcp/127.0.0.1:7447` (or reuses an already-running bridge). *(Set `$env:ROBOTOS_PORT="COM17"` if you have multiple boards plugged in.)*
+  3. Starts this lab: launches `tsx probe.ts` directly in this terminal.
+- **What you should see:** `[bridge] serial-bridge: COMx @ 921600 baud` followed by live telemetry output in this terminal.
+- **To stop:** Press `Ctrl+C` once — `run-lab.mjs` cleanly stops both the app and `serial-bridge`.
 
-- **Why each command:**
-  - `setup-env` sets `ROBOTOS_CONNECT="tcp/127.0.0.1:7447"` (client mode) and clears `ROBOTOS_LISTEN` so your app connects to `serial-bridge`.
-  - `pnpm --dir ../.. run doctor` runs a preflight check on Node.js, SDK entry, Protobuf schemas, native FFI DLL, and client env vars before starting code.
-  - `pnpm dev` launches this lab (the TypeScript CLI app via `tsx`).
-- **What you should see:** All 6 `PASS` lines from `doctor`, followed by live startup output in Terminal 2.
-
-### Step 4 — (Optional) Terminal 3: Inspect Live Mesh Traffic
+### (Optional) Inspect Live Mesh Traffic in a Second Terminal
 
 ```powershell
-# Windows (PowerShell)
 cd projects\16-system-inspector
 . ..\..\tools\setup-env.ps1
 robotos ui --port 4789
-# If port 4789 is already in use, open http://127.0.0.1:4789/ or run: robotos ui --port 4790
+# Open http://127.0.0.1:4789/ in your browser
 ```
-
-- **Why:** Runs the ROBOTOS Web Inspector as an independent mesh consumer on `:7447` so you can inspect live nodes, topics, and decoded Protobuf payloads without stopping your app or contending for `COM17`.
-- **What you should see:**
-  ```text
-  robotos ui listening on http://127.0.0.1:4789 (loopback only)
-  Open http://127.0.0.1:4789/ in your browser to inspect live nodes and topics. Press Ctrl+C to stop.
-  ```
-  Your browser opens (or navigate to `http://127.0.0.1:4789/`) showing live `serial_bridge` nodes and `/robot/01/...` topics.
-
-- Press `Ctrl+C` in **Terminal 2** to stop this lab before switching to another project (`serial-bridge` in Terminal 1 can stay running).
 
 ## 5. Source Code Walkthrough
 
