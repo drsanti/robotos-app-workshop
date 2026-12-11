@@ -1,5 +1,7 @@
 # 00 — Live Hardware Telemetry & Control via MCP (Claude Desktop, Codex, Cursor, Antigravity)
 
+![00 — Live Hardware Telemetry & Control via MCP](./infographic.png)
+
 ## 1. Project Overview
 
 Connect **AI assistants** (**Claude Desktop**, **OpenAI Codex**, **Cursor**, **Claude Code**, **Antigravity**) directly to a live **ESP32-S3** board using the **Model Context Protocol (`robotos-mcp`)**. Students will ask an LLM in plain English to read real-time sensor telemetry (IMU, battery, audio levels, parameters) and control physical actuators (RGB LEDs, speaker/buzzer, LCD screen, microphone) with hardware acknowledgement (`ACK`).
