@@ -7,12 +7,14 @@ $ErrorActionPreference = 'Stop'
 New-Item -ItemType Directory -Force -Path "$OutDir\bin", "$OutDir\lib", "$OutDir\sdk", "$OutDir\interfaces" | Out-Null
 
 $serialBridge = Join-Path $RobotosRepo 'target\release\serial-bridge.exe'
+$robotosMcp = Join-Path $RobotosRepo 'target\release\robotos-mcp.exe'
 $robotosCli = Join-Path $RobotosRepo 'dist\robotos-v0.3.0-windows-x64\bin\robotos.exe'
 $ffiDll = Join-Path $RobotosRepo 'dist\robotos-v0.3.0-windows-x64\lib\robotos_ffi.dll'
 $sdkDir = Join-Path $RobotosRepo 'sdk\typescript\dist'
 $ifaceDir = Join-Path $RobotosRepo 'interfaces'
 
 Copy-Item $serialBridge "$OutDir\bin\serial-bridge.exe" -Force
+if (Test-Path $robotosMcp) { Copy-Item $robotosMcp "$OutDir\bin\robotos-mcp.exe" -Force }
 Copy-Item $robotosCli "$OutDir\bin\robotos.exe" -Force
 Copy-Item $ffiDll "$OutDir\lib\robotos_ffi.dll" -Force
 Copy-Item "$sdkDir\*" "$OutDir\sdk\" -Recurse -Force
