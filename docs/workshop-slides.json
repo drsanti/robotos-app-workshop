@@ -152,7 +152,7 @@
       },
       {
         "layout": "icon_grid",
-        "title": "3-Terminal Workflow สำหรับทุก Lab",
+        "title": "One-Command Workflow สำหรับทุก Lab",
         "subtitle": "",
         "eyebrow": "",
         "statement": "",
@@ -164,23 +164,23 @@
         "items": [
           {
             "icon": "Usb",
-            "label": "Terminal 1: Bridge",
-            "text": "รัน serial-bridge --port COM17 --cmd-topic all (ROBOTOS_LISTEN=:7447)"
+            "label": "Auto Bridge",
+            "text": "tools/run-lab.mjs ค้นหาบอร์ดและเปิด serial-bridge --port auto ให้อัตโนมัติ"
           },
           {
             "icon": "Terminal",
-            "label": "Terminal 2: App",
-            "text": "โหลด setup-env.ps1, เช็ก doctor (6/6 PASS), รัน pnpm dev"
+            "label": "One Command",
+            "text": "เพียง cd projects/<lab> แล้วรัน pnpm dev ไม่ต้องตั้ง env เอง"
           },
           {
             "icon": "Eye",
-            "label": "Terminal 3: Inspector",
-            "text": "รัน robotos ui --port 4789 ดู Node และ Topic สดๆ ผ่าน Browser"
+            "label": "Optional Inspector",
+            "text": "เปิดอีก Terminal รัน robotos ui --port 4789 ดู Topic สดๆ ได้"
           },
           {
             "icon": "Check",
             "label": "Clean Stop",
-            "text": "กด Ctrl+C ใน Terminal 2 ก่อนสลับ Lab (Terminal 1 เปิดค้างไว้ได้)"
+            "text": "กด Ctrl+C ครั้งเดียวปิดทั้งแอปและ Bridge อย่างสะอาด"
           }
         ],
         "language": "",
@@ -203,7 +203,7 @@
         "links": [],
         "image_description": "",
         "world": "",
-        "notes": "จำสูตร 3 Terminals นี้ไว้ครับ Terminal 1 เปิดค้างไว้ได้เลย ส่วน Terminal 2 เอาไว้สลับรัน Lab 01 ถึง 18"
+        "notes": "ผู้เรียนไม่ต้องเปิดหลายหน้าต่างให้ยุ่งยากครับ แค่เข้าโฟลเดอร์โปรเจกต์แล้วรัน pnpm dev คำสั่งเดียว ระบบจะเตรียม Bridge และแอปให้ครบเลย"
       },
       {
         "layout": "code",
@@ -978,9 +978,9 @@
         "eyebrow": "",
         "statement": "",
         "bullets": [
-          "cd เข้าโฟลเดอร์โปรเจกต์ก่อนเสมอ แล้วรัน . ..\\..\\tools\\setup-env.ps1 ในทุก Terminal ใหม่",
-          "ใช้ serial-bridge --port COM17 --cmd-topic all และ ROBOTOS_LISTEN=tcp/127.0.0.1:7447",
-          "เช็กความพร้อมด้วย pnpm --dir ../.. run doctor และ pnpm test",
+          "cd เข้าโฟลเดอร์ projects/<lab> ก่อนเสมอ แล้วรัน pnpm dev คำสั่งเดียว",
+          "หากมีหลายบอร์ดเสียบพร้อมกัน ให้กำหนด $env:ROBOTOS_PORT=\"COM17\" ก่อนรัน",
+          "เช็กความพร้อมและ Unit Tests ด้วย pnpm test",
           "ตรวจสอบเวอร์ชันบอร์ดให้เป็น robotos-fw/0.4.1-rc1 (Protocol v3) เสมอ"
         ],
         "left_heading": "",

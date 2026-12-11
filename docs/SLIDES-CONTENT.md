@@ -8,10 +8,7 @@
 
 - **Required Firmware:** `robotos-fw/0.4.1-rc1` (Protocol `v3`) บน `WS28P` (6-Axis IMU, `caps=60`) และ `ES3C28P` (Mic + Speaker, `caps=51`)
 - **Stack:** Node.js 24 LTS, TypeScript, Next.js 16 App Router, React 19, Tailwind CSS 4, `pnpm`, `ws`, `node:sqlite` (WAL)
-- **3-Terminal Workflow:**
-  1. Terminal 1 (`serial-bridge`): `$env:ROBOTOS_LISTEN="tcp/127.0.0.1:7447"`, `serial-bridge --port COM17 --cmd-topic all`
-  2. Terminal 2 (App): `. ..\..\tools\setup-env.ps1`, `pnpm --dir ../.. run doctor`, `pnpm dev`
-  3. Terminal 3 (Inspector): `robotos ui --port 4789`
+- **One-Command Workflow:** เข้าโฟลเดอร์โปรเจกต์แล้วรัน `pnpm dev` คำสั่งเดียว (`tools/run-lab.mjs` จะโหลด `.host-bundle`, เปิด `serial-bridge --port auto --cmd-topic all`, และรันแอปให้อัตโนมัติ) — *(Optional)* เปิด `robotos ui --port 4789` ดู Mesh คู่ขนานได้
 - **กติกา Ternion Presenter:** ห้ามใช้ `layout` เดิมซ้ำ 3 หน้าติดกัน, สไลด์ `code` ยาวไม่เกิน **14 บรรทัด**, ทุกหน้ามี `notes` ภาษาไทย
 
 ---
@@ -45,15 +42,15 @@
 - **Right (`ES3C28P (Audio · caps=51)`):** มีไมโครโฟน, ลำโพง และ RGB LED สำหรับ Lab เสียง (`WaveCmd 0x83`), `mic.gain`, และ Speech KWS/VAD AI แต่ไม่มี IMU
 - **Speaker Notes:** แอปที่ดีต้องอ่าน BoardInfo.caps เพื่อปรับ UI ตามบอร์ดจริง และแสดง N/A อย่างตรงไปตรงมาเมื่อไม่มีเซนเซอร์นั้น ห้ามปลอมตัวเลขเด็ดขาด
 
-### Slide 5 — ขั้นตอนรันจริงแบบ 3 Terminals
+### Slide 5 — รันทุก Lab ด้วยคำสั่งเดียว (`pnpm dev`)
 - **Layout:** `icon_grid` (`reveal: "rise"`)
-- **Title:** `3-Terminal Workflow สำหรับทุก Lab`
+- **Title:** `One-Command Workflow สำหรับทุก Lab`
 - **Items:**
-  1. `Usb` | **Terminal 1: Bridge** | รัน `serial-bridge --port COM17 --cmd-topic all` (`ROBOTOS_LISTEN=:7447`)
-  2. `Terminal` | **Terminal 2: App** | โหลด `setup-env.ps1`, เช็ก `doctor` (6/6 PASS), รัน `pnpm dev`
-  3. `Eye` | **Terminal 3: Inspector** | รัน `robotos ui --port 4789` ดู Node และ Topic สดๆ ผ่าน Browser
-  4. `Check` | **Clean Stop** | กด `Ctrl+C` ใน Terminal 2 ก่อนสลับ Lab (Terminal 1 เปิดค้างไว้ได้)
-- **Speaker Notes:** จำสูตร 3 Terminals นี้ไว้ครับ Terminal 1 เปิดค้างไว้ได้เลย ส่วน Terminal 2 เอาไว้สลับรัน Lab 01 ถึง 18
+  1. `Usb` | **Auto Bridge** | `tools/run-lab.mjs` ค้นหาบอร์ดและเปิด `serial-bridge --port auto` ให้อัตโนมัติ
+  2. `Terminal` | **One Command** | เพียง `cd projects/<lab>` แล้วรัน `pnpm dev` ไม่ต้องตั้ง env เอง
+  3. `Eye` | **Optional Inspector** | เปิดอีก Terminal รัน `robotos ui --port 4789` ดู Topic สดๆ ได้
+  4. `Check` | **Clean Stop** | กด `Ctrl+C` ครั้งเดียวปิดทั้งแอปและ Bridge อย่างสะอาด
+- **Speaker Notes:** ผู้เรียนไม่ต้องเปิดหลายหน้าต่างให้ยุ่งยากครับ แค่เข้าโฟลเดอร์โปรเจกต์แล้วรัน pnpm dev คำสั่งเดียว ระบบจะเตรียม Bridge และแอปให้ครบเลย
 
 ### Slide 6 — Lab 01: Typed Pub/Sub & Explicit Absence
 - **Layout:** `code` (`language: "typescript"`)
@@ -241,8 +238,8 @@ return Response.json({ ok: ack.ok, status: ack.status });
 - **Layout:** `bullets` (`reveal: "rise"`)
 - **Title:** `เช็กลิสต์แก้ปัญหา & ก้าวต่อไป`
 - **Bullets:**
-  - `always cd` เข้าโฟลเดอร์โปรเจกต์ก่อน แล้วรัน `. ..\..\tools\setup-env.ps1` ในทุก Terminal ใหม่
-  - ใช้ `serial-bridge --port COM17 --cmd-topic all` และ `ROBOTOS_LISTEN=tcp/127.0.0.1:7447`
-  - เช็กความพร้อมด้วย `pnpm --dir ../.. run doctor` และ `pnpm test`
+  - `cd` เข้าโฟลเดอร์ `projects/<lab>` ก่อนเสมอ แล้วรัน `pnpm dev` คำสั่งเดียว
+  - หากมีหลายบอร์ดเสียบพร้อมกัน ให้กำหนด `$env:ROBOTOS_PORT="COM17"` ก่อนรัน
+  - เช็กความพร้อมและ Unit Tests ด้วย `pnpm test`
   - ตรวจสอบเวอร์ชันบอร์ดให้เป็น `robotos-fw/0.4.1-rc1` (Protocol v3) เสมอ
 - **Speaker Notes:** ขอให้ทุกท่านสนุกกับการต่อยอด Full-Stack Physical AI บน ROBOTOS ครับ
