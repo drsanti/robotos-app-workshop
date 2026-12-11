@@ -116,10 +116,18 @@ Open your `claude_desktop_config.json`:
 Paste the `mcpServers.robotos` JSON printed by `pnpm run setup-mcp`, then **fully quit and reopen Claude Desktop**.
 
 #### Option B: OpenAI Codex
-Open `~/.codex/config.toml` and paste the `[mcp_servers.robotos]` TOML block printed by `pnpm run setup-mcp`, then start a new Codex session.
+Open your Codex config file:
+- **Windows:** `%USERPROFILE%\.codex\config.toml` (e.g. `C:\Users\<your-name>\.codex\config.toml`)
+- **macOS / Linux:** `~/.codex/config.toml`
+
+Paste the `[mcp_servers.robotos]` TOML block printed by `pnpm run setup-mcp`, then start a new Codex session.
 
 #### Option C: Cursor
-Open `~/.cursor/mcp.json` (or `.cursor/mcp.json` in the workspace) and paste the `mcpServers.robotos` JSON printed by `pnpm run setup-mcp`, then toggle `robotos` in Cursor MCP settings.
+Open your Cursor MCP config file:
+- **Windows:** `%USERPROFILE%\.cursor\mcp.json` (or `.cursor\mcp.json` in the workspace)
+- **macOS / Linux:** `~/.cursor/mcp.json`
+
+Paste the `mcpServers.robotos` JSON printed by `pnpm run setup-mcp`, then toggle `robotos` in Cursor MCP settings.
 
 #### Option D: Claude Code CLI
 Run the `claude mcp add robotos ...` command printed by `pnpm run setup-mcp`.
