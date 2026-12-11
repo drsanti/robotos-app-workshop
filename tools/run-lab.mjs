@@ -67,7 +67,9 @@ if (ffiLib && !baseEnv.ROBOTOS_FFI_LIB) baseEnv.ROBOTOS_FFI_LIB = ffiLib;
 if (!baseEnv.ROBOTOS_ROBOT_ID) baseEnv.ROBOTOS_ROBOT_ID = "01";
 if (fs.existsSync(binDir)) {
   const sep = isWin ? ";" : ":";
-  baseEnv.PATH = `${binDir}${sep}${baseEnv.PATH || ""}`;
+  const pathKey = Object.keys(baseEnv).find((k) => k.toUpperCase() === "PATH") || "PATH";
+  const nodeDir = path.dirname(process.execPath);
+  baseEnv[pathKey] = `${binDir}${sep}${nodeDir}${sep}${baseEnv[pathKey] || ""}`;
 }
 
 const children = [];
