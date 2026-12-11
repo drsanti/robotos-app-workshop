@@ -50,45 +50,71 @@ ESP32-S3        serial-bridge        device-gateway         main.ts (CLI)
    |-- Imu / Audio -->|------------------->|--------------------->|-- format fields
 ```
 
-## 4. Prerequisites (Before Running Any Lab)
+## 4. Step-by-Step Setup & How to Run (Follow Exactly)
 
-> **Important:** Always `cd` into this project directory first (`cd solutions/01-device-connection`) before running the commands below, and confirm your board is flashed with **`robotos-fw/0.4.1-rc1`** (Protocol `v3`).
+> You are viewing the **reference solution** in `solutions/01-device-connection` (the student starter is in `projects/01-device-connection`).
 
-1. Confirm you are inside `solutions/01-device-connection`, and install dependencies once from the repository root:
-   ```bash
-   pnpm --dir ../.. install
-   ```
-2. Load the ROBOTOS host environment variables from inside this project folder:
-   - **Windows PowerShell:** `. ..\..\tools\setup-env.ps1` *(auto-configures `.host-bundle` paths and adds `serial-bridge` / `robotos` to `PATH`)*
-   - **macOS / Linux:** `source ../../tools/setup-env.example.sh` *(after editing local paths)*
-3. Verify the environment and start `serial-bridge` in a separate terminal (close any other serial monitor or Studio session using the COM/tty port):
-   ```bash
-   pnpm --dir ../.. run doctor
-   ```
-4. *(Optional)* Inspect live mesh traffic in parallel:
-   ```bash
-   robotos ui --port 4789
-   ```
+> **Before you start:**
+> - Confirm your board is flashed with **`robotos-fw/0.4.1-rc1`** (Protocol `v3`).
+> - Close any ESP-IDF Monitor or RobotOS Studio session using your board's serial port.
+> - **Every new terminal** must load `setup-env` first so `ROBOTOS_*`, `serial-bridge`, and `robotos` are available.
 
-## 5. How to Run
+### Step 1 — Install Dependencies (Run Once from Repo Root)
 
-> Running the **reference solution** in `solutions/01-device-connection` (student starter is in `projects/01-device-connection`).
-
-### Windows (PowerShell)
-```powershell
-cd solutions/01-device-connection
-pnpm dev
+```bash
+cd <repo-root>
+pnpm install
 ```
 
-### macOS / Linux (bash / zsh)
+### Step 2 — Terminal 1: Start `serial-bridge` (Keep Running)
+
+Replace `COM17` (Windows) or `/dev/cu.usbmodem*` (macOS/Linux) with your board's actual serial port.
+
+**Windows (PowerShell):**
+```powershell
+cd solutions\01-device-connection
+. ..\..\tools\setup-env.ps1
+serial-bridge --port COM17 --listen tcp/127.0.0.1:7447
+```
+
+**macOS / Linux (bash / zsh):**
 ```bash
 cd solutions/01-device-connection
+source ../../tools/setup-env.example.sh
+serial-bridge --port /dev/cu.usbmodem* --listen tcp/127.0.0.1:7447
+```
+
+### Step 3 — Terminal 2: Verify Environment & Run This Lab
+
+**Windows (PowerShell):**
+```powershell
+cd solutions\01-device-connection
+. ..\..\tools\setup-env.ps1
+pnpm --dir ../.. run doctor
 pnpm dev
 ```
 
-- Press `Ctrl+C` in the terminal to stop the application cleanly before switching to another lab.
+**macOS / Linux (bash / zsh):**
+```bash
+cd solutions/01-device-connection
+source ../../tools/setup-env.example.sh
+pnpm --dir ../.. run doctor
+pnpm dev
+```
 
-## 6. Reference Solution & Source Walkthrough
+### Step 4 — (Optional) Terminal 3: Inspect Live Mesh Traffic
+
+```powershell
+# Windows (PowerShell)
+cd solutions\01-device-connection
+. ..\..\tools\setup-env.ps1
+robotos ui --port 4789
+# If port 4789 is already in use, open http://127.0.0.1:4789 or run: robotos ui --port 4790
+```
+
+- Press `Ctrl+C` in **Terminal 2** to stop this lab before switching to another project (`serial-bridge` in Terminal 1 can stay running).
+
+## 5. Reference Solution & Source Walkthrough
 
 This folder contains the **complete working reference solution** for `01-device-connection`. Compare it with `projects/01-device-connection` if you get stuck.
 
@@ -97,18 +123,20 @@ This folder contains the **complete working reference solution** for `01-device-
 - `main.ts`: Creates a gateway client, subscribes to telemetry updates, prints `BoardInfo` and `BatteryStatus`, and cleanly shuts down on `SIGINT` (`Ctrl+C`).
 - `@robotos-workshop/device-gateway`: Wraps the ROBOTOS TypeScript SDK + native FFI so your app receives typed JS objects.
 
-## 7. Expected Behavior & Output
+## 6. Expected Behavior & Output
 
 - Terminal prints `BoardInfo` (board SKU `ws28p` or `es3c28p`, firmware `0.4.1-rc1`, `caps`), followed by live `BatteryStatus` and sensor updates (`Imu` on `ws28p` or `AudioLevel` on `es3c28p`).
 
-## 8. Hands-On Experiments
+## 7. Hands-On Experiments
 
 - Run `robotos ui --port 4789` in parallel and verify that the Inspector and `main.ts` show identical `BoardInfo` values.
 - Unplug the USB cable briefly or stop `serial-bridge` and observe how the gateway reports waiting/stale status instead of crashing.
 
-## 9. Troubleshooting
+## 8. Troubleshooting
 
-- **`pnpm run doctor` fails on `ROBOTOS_SDK_ENTRY` / `ROBOTOS_INTERFACES`:** Make sure you sourced `setup-env` in the *same* terminal before running `pnpm dev`.
-- **No telemetry appears:** Confirm `serial-bridge` is running on the correct COM/tty port, no other app owns the port, and run `robotos topic list` or `robotos ui --port 4789` to verify the board is publishing.
+- **`setup-env.ps1` not found:** Make sure you `cd` into `solutions/01-device-connection` first, then run `. ..\..\tools\setup-env.ps1`.
+- **`robotos` or `serial-bridge` not recognized:** Run `. ..\..\tools\setup-env.ps1` in that exact terminal window first.
+- **`robotos ui --port 4789` fails (`os error 10048`):** Port `4789` is already running—open `http://127.0.0.1:4789` directly or use `robotos ui --port 4790`.
+- **No telemetry appears:** Confirm `serial-bridge` is running in Terminal 1 on the right COM port and your board runs `robotos-fw/0.4.1-rc1`.
 - **Port `3000` or `3001` already in use:** Stop the previous lab with `Ctrl+C` before starting a new one.
 - **Capability shows `N/A`:** Check whether you are using `ws28p` (IMU, no mic/speaker) vs. `es3c28p` (mic/speaker, no IMU).
