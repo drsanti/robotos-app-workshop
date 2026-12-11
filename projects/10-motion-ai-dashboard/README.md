@@ -5,7 +5,8 @@
 Stream live `0x2E` `MLEV` (`robotos.ai.v1.ClassificationEvent`) motion inference results from `ws28p` into a real-time React 19 AI dashboard.
 
 - **Supported Boards:** `ws28p` (IMU + Motion AI model)
-- **Hardware / Toolchain:** USB-C data cable, WS28P or ES3C28P running `robotos-fw/0.4.1-rc1`, Node.js 24 LTS + `pnpm`. **No ESP-IDF installation is required.**
+- **Required Firmware:** **`robotos-fw/0.4.1-rc1`** (Protocol `v3`, from `robotos-firmware` `fw/ws28p` or `fw/es3c28p` — older firmware builds are not compatible)
+- **Hardware / Toolchain:** USB-C data cable, Node.js 24 LTS + `pnpm`. **No ESP-IDF installation is required.**
 
 ### Learning Objectives
 - Decode `0x2E` `ClassificationEvent` frames carrying predicted class label, confidence score, and timestamp.
@@ -43,7 +44,7 @@ WS28P AI         serial-bridge        gateway.ts        motion-ai.tsx
 
 ## 4. Prerequisites (Before Running Any Lab)
 
-> **Important:** Always `cd` into this project directory first (`cd projects/10-motion-ai-dashboard`) before running the commands below.
+> **Important:** Always `cd` into this project directory first (`cd projects/10-motion-ai-dashboard`) before running the commands below, and confirm your board is flashed with **`robotos-fw/0.4.1-rc1`** (Protocol `v3`).
 
 1. Confirm you are inside `projects/10-motion-ai-dashboard`, and install dependencies once from the repository root:
    ```bash

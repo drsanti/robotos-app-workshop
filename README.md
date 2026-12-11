@@ -4,7 +4,7 @@
 
 Workshop 2 of the ROBOTOS Developer Workshop Series: a standalone, three-hour hands-on full-stack course using Node.js, TypeScript, Next.js App Router, React 19 and Tailwind CSS 4.
 
-Use WS28P and ES3C28P with the exact approved prebuilt reference firmware from the [Firmware Workshop](https://github.com/drsanti/robotos-firmware-workshop). No ESP-IDF installation, firmware coding, firmware compilation or model training is required for participants. Students write backend and frontend application code using the existing ROBOTOS SDK.
+Use WS28P and ES3C28P with the exact approved prebuilt reference firmware **`robotos-fw/0.4.1-rc1` (Protocol v3)** from the [Firmware Workshop](https://github.com/drsanti/robotos-firmware-workshop) / `robotos-firmware` (`fw/ws28p`, `fw/es3c28p`). Older firmware versions are not compatible with `0x2E` AI events, `ParamCmd`/`ParamEvent`, or `WaveCmd`. No ESP-IDF installation, firmware coding, firmware compilation or model training is required for participants. Students write backend and frontend application code using the existing ROBOTOS SDK.
 
 **Status: initial implementation; not yet a verified participant release.** Eight example sources and shared gateway are available. See [local development](docs/LOCAL-DEVELOPMENT.md) and [status](docs/STATUS.md).
 

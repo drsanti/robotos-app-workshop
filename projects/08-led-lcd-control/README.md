@@ -5,7 +5,8 @@
 Control the onboard RGB LED and 320×240 LCD text remotely from Next.js (`POST /api/led`, `POST /api/lcd`) while tracking confirmed shadow state.
 
 - **Supported Boards:** Both (`ws28p`, `es3c28p`)
-- **Hardware / Toolchain:** USB-C data cable, WS28P or ES3C28P running `robotos-fw/0.4.1-rc1`, Node.js 24 LTS + `pnpm`. **No ESP-IDF installation is required.**
+- **Required Firmware:** **`robotos-fw/0.4.1-rc1`** (Protocol `v3`, from `robotos-firmware` `fw/ws28p` or `fw/es3c28p` — older firmware builds are not compatible)
+- **Hardware / Toolchain:** USB-C data cable, Node.js 24 LTS + `pnpm`. **No ESP-IDF installation is required.**
 
 ### Learning Objectives
 - Maintain a **Device Shadow** (desired vs. confirmed state) in `gateway.ts` updated only on real `CmdAck`.
@@ -44,7 +45,7 @@ led-lcd-panel     POST /api/led|lcd    gateway.ts        ESP32-S3
 
 ## 4. Prerequisites (Before Running Any Lab)
 
-> **Important:** Always `cd` into this project directory first (`cd projects/08-led-lcd-control`) before running the commands below.
+> **Important:** Always `cd` into this project directory first (`cd projects/08-led-lcd-control`) before running the commands below, and confirm your board is flashed with **`robotos-fw/0.4.1-rc1`** (Protocol `v3`).
 
 1. Confirm you are inside `projects/08-led-lcd-control`, and install dependencies once from the repository root:
    ```bash

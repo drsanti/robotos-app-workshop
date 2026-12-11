@@ -5,7 +5,8 @@
 Visualize high-frequency IMU (`ax, ay, az`) and `AudioLevel` streams as live rolling time-series SVG charts in React 19.
 
 - **Supported Boards:** Both (`ws28p`, `es3c28p`)
-- **Hardware / Toolchain:** USB-C data cable, WS28P or ES3C28P running `robotos-fw/0.4.1-rc1`, Node.js 24 LTS + `pnpm`. **No ESP-IDF installation is required.**
+- **Required Firmware:** **`robotos-fw/0.4.1-rc1`** (Protocol `v3`, from `robotos-firmware` `fw/ws28p` or `fw/es3c28p` — older firmware builds are not compatible)
+- **Hardware / Toolchain:** USB-C data cable, Node.js 24 LTS + `pnpm`. **No ESP-IDF installation is required.**
 
 ### Learning Objectives
 - Buffer streaming sensor samples in a fixed-capacity ring buffer (sliding window) to keep memory constant.
@@ -48,7 +49,7 @@ ESP32-S3          gateway.ts         use-telemetry.ts      sensor-charts.tsx
 
 ## 4. Prerequisites (Before Running Any Lab)
 
-> **Important:** Always `cd` into this project directory first (`cd solutions/05-realtime-sensor-charts`) before running the commands below.
+> **Important:** Always `cd` into this project directory first (`cd solutions/05-realtime-sensor-charts`) before running the commands below, and confirm your board is flashed with **`robotos-fw/0.4.1-rc1`** (Protocol `v3`).
 
 1. Confirm you are inside `solutions/05-realtime-sensor-charts`, and install dependencies once from the repository root:
    ```bash

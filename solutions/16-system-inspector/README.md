@@ -5,7 +5,8 @@
 Run diagnostic mesh probes (`probe.ts`) alongside `robotos doctor`, `robotos node list`, `robotos topic list`, and `robotos ui --port 4789` on the same mesh.
 
 - **Supported Boards:** Both (`ws28p`, `es3c28p`)
-- **Hardware / Toolchain:** USB-C data cable, WS28P or ES3C28P running `robotos-fw/0.4.1-rc1`, Node.js 24 LTS + `pnpm`. **No ESP-IDF installation is required.**
+- **Required Firmware:** **`robotos-fw/0.4.1-rc1`** (Protocol `v3`, from `robotos-firmware` `fw/ws28p` or `fw/es3c28p` — older firmware builds are not compatible)
+- **Hardware / Toolchain:** USB-C data cable, Node.js 24 LTS + `pnpm`. **No ESP-IDF installation is required.**
 
 ### Learning Objectives
 - Verify that multiple ROBOTOS mesh consumers coexist cleanly without serial port contention.
@@ -47,7 +48,7 @@ probe.ts / CLI     ROBOTOS Mesh (:7447)     serial-bridge       robotos ui (:478
 
 ## 4. Prerequisites (Before Running Any Lab)
 
-> **Important:** Always `cd` into this project directory first (`cd solutions/16-system-inspector`) before running the commands below.
+> **Important:** Always `cd` into this project directory first (`cd solutions/16-system-inspector`) before running the commands below, and confirm your board is flashed with **`robotos-fw/0.4.1-rc1`** (Protocol `v3`).
 
 1. Confirm you are inside `solutions/16-system-inspector`, and install dependencies once from the repository root:
    ```bash

@@ -5,7 +5,8 @@
 Connect a Node.js/TypeScript CLI application to a live ESP32-S3 board through `@robotos-workshop/device-gateway` and observe real `BoardInfo`, `BatteryStatus`, `Imu`, and `AudioLevel` telemetry frames.
 
 - **Supported Boards:** Both (`ws28p`, `es3c28p`)
-- **Hardware / Toolchain:** USB-C data cable, WS28P or ES3C28P running `robotos-fw/0.4.1-rc1`, Node.js 24 LTS + `pnpm`. **No ESP-IDF installation is required.**
+- **Required Firmware:** **`robotos-fw/0.4.1-rc1`** (Protocol `v3`, from `robotos-firmware` `fw/ws28p` or `fw/es3c28p` — older firmware builds are not compatible)
+- **Hardware / Toolchain:** USB-C data cable, Node.js 24 LTS + `pnpm`. **No ESP-IDF installation is required.**
 
 ### Learning Objectives
 - Understand how `serial-bridge` exposes hardware protobuf frames over the local ROBOTOS mesh (`:7447`).
@@ -51,7 +52,7 @@ ESP32-S3        serial-bridge        device-gateway         main.ts (CLI)
 
 ## 4. Prerequisites (Before Running Any Lab)
 
-> **Important:** Always `cd` into this project directory first (`cd solutions/01-device-connection`) before running the commands below.
+> **Important:** Always `cd` into this project directory first (`cd solutions/01-device-connection`) before running the commands below, and confirm your board is flashed with **`robotos-fw/0.4.1-rc1`** (Protocol `v3`).
 
 1. Confirm you are inside `solutions/01-device-connection`, and install dependencies once from the repository root:
    ```bash
