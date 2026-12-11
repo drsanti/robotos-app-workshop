@@ -52,7 +52,7 @@ ESP32-S3          gateway.ts         GET /api/device        React UI (:3000)
 
 ## 4. Step-by-Step Setup & How to Run (Follow Exactly)
 
-> You are viewing the **student project** in `projects/02-device-rest-api` (the complete reference solution is in `solutions/02-device-rest-api`).
+> Complete runnable project in `projects/02-device-rest-api`.
 
 > **Before you start:**
 > - Confirm your board is flashed with **`robotos-fw/0.4.1-rc1`** (Protocol `v3`).
@@ -148,10 +148,9 @@ robotos ui --port 4789
 
 - Press `Ctrl+C` in **Terminal 2** to stop this lab before switching to another project (`serial-bridge` in Terminal 1 can stay running).
 
-## 5. Coding Task & Source Walkthrough
+## 5. Source Code Walkthrough
 
-- **Your task:** Edit `app/api/device/route.ts` (`TODO(student)` around lines 5–10: return the live gateway snapshot JSON with `no-store` headers).
-- **Reference solution:** See `solutions/02-device-rest-api` if you need a working comparison.
+All files in `projects/02-device-rest-api` are complete and ready to run. Inspect the files below to see how the pattern works end-to-end:
 
 - `gateway.ts`: Maintains the persistent mesh connection and exposes the snapshot endpoint/cache.
 - `app/api/device/route.ts`: Next.js App Router GET handler returning the device snapshot.

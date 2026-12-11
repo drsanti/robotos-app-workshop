@@ -896,7 +896,7 @@
           [
             "Core Coding Labs",
             "01, 02, 04, 07",
-            "เติมโค้ด TODO(student) ใน main.ts / route.ts / TSX"
+            "ศึกษาและปรับแต่ง main.ts / route.ts / TSX"
           ],
           [
             "AI Coding Labs",
@@ -916,7 +916,7 @@
         ],
         "chart": "",
         "unit": "",
-        "caption": "ทุก Lab มีเฉลยสมบูรณ์ที่รันเทียบได้ทันทีในโฟลเดอร์ solutions/",
+        "caption": "ทุก Lab ใน projects/ พร้อมรันสมบูรณ์ทันทีบนฮาร์ดแวร์จริง",
         "reveal": "",
         "poll_mode": "",
         "question": "",

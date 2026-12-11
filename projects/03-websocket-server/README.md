@@ -45,7 +45,7 @@ ESP32-S3          gateway.ts (:3001)         client.ts
 
 ## 4. Step-by-Step Setup & How to Run (Follow Exactly)
 
-> You are viewing the **student project** in `projects/03-websocket-server` (the complete reference solution is in `solutions/03-websocket-server`).
+> Complete runnable project in `projects/03-websocket-server`.
 
 > **Before you start:**
 > - Confirm your board is flashed with **`robotos-fw/0.4.1-rc1`** (Protocol `v3`).
@@ -149,9 +149,9 @@ robotos ui --port 4789
 
 - Press `Ctrl+C` in **Terminal 2** to stop this lab before switching to another project (`serial-bridge` in Terminal 1 can stay running).
 
-## 5. Source Walkthrough (Self-Study Lab)
+## 5. Source Code Walkthrough
 
-This is a **complete runnable self-study lab** — inspect the files below to see how the pattern works end-to-end:
+All files in `projects/03-websocket-server` are complete and ready to run. Inspect the files below to see how the pattern works end-to-end:
 
 - `gateway.ts`: Connects to the ROBOTOS mesh and hosts a `ws` WebSocket server on port `3001`.
 - `client.ts`: Connects to `ws://127.0.0.1:3001`, logs the initial snapshot, and prints incoming live events.

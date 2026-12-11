@@ -43,7 +43,7 @@ ESP32-S3          gateway.ts             health.tsx
 
 ## 4. Step-by-Step Setup & How to Run (Follow Exactly)
 
-> You are viewing the **student project** in `projects/17-mcu-health-monitor` (the complete reference solution is in `solutions/17-mcu-health-monitor`).
+> Complete runnable project in `projects/17-mcu-health-monitor`.
 
 > **Before you start:**
 > - Confirm your board is flashed with **`robotos-fw/0.4.1-rc1`** (Protocol `v3`).
@@ -139,9 +139,9 @@ robotos ui --port 4789
 
 - Press `Ctrl+C` in **Terminal 2** to stop this lab before switching to another project (`serial-bridge` in Terminal 1 can stay running).
 
-## 5. Source Walkthrough (Self-Study Lab)
+## 5. Source Code Walkthrough
 
-This is a **complete runnable self-study lab** — inspect the files below to see how the pattern works end-to-end:
+All files in `projects/17-mcu-health-monitor` are complete and ready to run. Inspect the files below to see how the pattern works end-to-end:
 
 - `gateway.ts`: Tracks `lastSeenAt` and computes freshness state.
 - `components/health.tsx`: Displays battery gauge, link age in milliseconds/seconds, and ONLINE/STALE status badge.

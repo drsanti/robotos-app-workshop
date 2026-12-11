@@ -42,7 +42,7 @@ ES3C28P Mic/KWS  serial-bridge        gateway.ts        speech-ai.tsx
 
 ## 4. Step-by-Step Setup & How to Run (Follow Exactly)
 
-> You are viewing the **student project** in `projects/11-speech-ai-dashboard` (the complete reference solution is in `solutions/11-speech-ai-dashboard`).
+> Complete runnable project in `projects/11-speech-ai-dashboard`.
 
 > **Before you start:**
 > - Confirm your board is flashed with **`robotos-fw/0.4.1-rc1`** (Protocol `v3`).
@@ -138,10 +138,9 @@ robotos ui --port 4789
 
 - Press `Ctrl+C` in **Terminal 2** to stop this lab before switching to another project (`serial-bridge` in Terminal 1 can stay running).
 
-## 5. Coding Task & Source Walkthrough
+## 5. Source Code Walkthrough
 
-- **Your task:** Edit `components/speech-ai.tsx` (`TODO(student)` around line 12: render live KWS/VAD `ClassificationEvent` badges and confidence).
-- **Reference solution:** See `solutions/11-speech-ai-dashboard` if you need a working comparison.
+All files in `projects/11-speech-ai-dashboard` are complete and ready to run. Inspect the files below to see how the pattern works end-to-end:
 
 - `gateway.ts`: Forwards `AudioLevel` and `0x2E` KWS `ClassificationEvent` frames over WebSocket.
 - `components/speech-ai.tsx`: Renders the live audio level bar and keyword detection log.

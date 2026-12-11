@@ -51,7 +51,7 @@ ESP32-S3          gateway.ts         use-telemetry.ts       device-cards.tsx
 
 ## 4. Step-by-Step Setup & How to Run (Follow Exactly)
 
-> You are viewing the **student project** in `projects/04-device-dashboard` (the complete reference solution is in `solutions/04-device-dashboard`).
+> Complete runnable project in `projects/04-device-dashboard`.
 
 > **Before you start:**
 > - Confirm your board is flashed with **`robotos-fw/0.4.1-rc1`** (Protocol `v3`).
@@ -147,10 +147,9 @@ robotos ui --port 4789
 
 - Press `Ctrl+C` in **Terminal 2** to stop this lab before switching to another project (`serial-bridge` in Terminal 1 can stay running).
 
-## 5. Coding Task & Source Walkthrough
+## 5. Source Code Walkthrough
 
-- **Your task:** Edit `components/device-cards.tsx` (`TODO(student)` around line 16: render capability-aware telemetry cards for IMU / Audio / Battery).
-- **Reference solution:** See `solutions/04-device-dashboard` if you need a working comparison.
+All files in `projects/04-device-dashboard` are complete and ready to run. Inspect the files below to see how the pattern works end-to-end:
 
 - `gateway.ts`: Dual REST/WS telemetry gateway.
 - `hooks/use-telemetry.ts`: Manages WebSocket lifecycle, reconnects, and React state.

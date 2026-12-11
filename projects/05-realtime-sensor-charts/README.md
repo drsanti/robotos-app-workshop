@@ -49,7 +49,7 @@ ESP32-S3          gateway.ts         use-telemetry.ts      sensor-charts.tsx
 
 ## 4. Step-by-Step Setup & How to Run (Follow Exactly)
 
-> You are viewing the **student project** in `projects/05-realtime-sensor-charts` (the complete reference solution is in `solutions/05-realtime-sensor-charts`).
+> Complete runnable project in `projects/05-realtime-sensor-charts`.
 
 > **Before you start:**
 > - Confirm your board is flashed with **`robotos-fw/0.4.1-rc1`** (Protocol `v3`).
@@ -145,9 +145,9 @@ robotos ui --port 4789
 
 - Press `Ctrl+C` in **Terminal 2** to stop this lab before switching to another project (`serial-bridge` in Terminal 1 can stay running).
 
-## 5. Source Walkthrough (Self-Study Lab)
+## 5. Source Code Walkthrough
 
-This is a **complete runnable self-study lab** — inspect the files below to see how the pattern works end-to-end:
+All files in `projects/05-realtime-sensor-charts` are complete and ready to run. Inspect the files below to see how the pattern works end-to-end:
 
 - `hooks/use-telemetry.ts`: Maintains rolling history arrays for IMU axes and audio level.
 - `components/sensor-charts.tsx`: Maps rolling sample arrays into SVG coordinate space with axis labels and legends.

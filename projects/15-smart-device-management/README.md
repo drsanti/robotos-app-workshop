@@ -53,7 +53,7 @@ ESP32-S3          gateway.ts         capstone-db.ts       capstone-dashboard
 
 ## 4. Step-by-Step Setup & How to Run (Follow Exactly)
 
-> You are viewing the **student project** in `projects/15-smart-device-management` (the complete reference solution is in `solutions/15-smart-device-management`).
+> Complete runnable project in `projects/15-smart-device-management`.
 
 > **Before you start:**
 > - Confirm your board is flashed with **`robotos-fw/0.4.1-rc1`** (Protocol `v3`).
@@ -149,10 +149,9 @@ robotos ui --port 4789
 
 - Press `Ctrl+C` in **Terminal 2** to stop this lab before switching to another project (`serial-bridge` in Terminal 1 can stay running).
 
-## 5. Coding Task & Source Walkthrough
+## 5. Source Code Walkthrough
 
-- **Your task:** Edit `components/capstone-dashboard.tsx` (`TODO(student)` around line 13: wire up the unified live telemetry, control panels, and SQLite log view).
-- **Reference solution:** See `solutions/15-smart-device-management` if you need a working comparison.
+All files in `projects/15-smart-device-management` are complete and ready to run. Inspect the files below to see how the pattern works end-to-end:
 
 - `gateway.ts` & `lib/capstone-db.ts`: Unified gateway hub with SQLite WAL persistence.
 - `app/api/*`: Dedicated routes for `device`, `led`, `lcd`, `audio`, `param`, and `logs`.

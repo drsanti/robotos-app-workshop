@@ -47,7 +47,7 @@ ESP32-S3 AI        gateway.ts (Rules)     action-mapper.tsx    ESP32-S3 Actuator
 
 ## 4. Step-by-Step Setup & How to Run (Follow Exactly)
 
-> You are viewing the **student project** in `projects/12-ai-action-mapping` (the complete reference solution is in `solutions/12-ai-action-mapping`).
+> Complete runnable project in `projects/12-ai-action-mapping`.
 
 > **Before you start:**
 > - Confirm your board is flashed with **`robotos-fw/0.4.1-rc1`** (Protocol `v3`).
@@ -143,9 +143,9 @@ robotos ui --port 4789
 
 - Press `Ctrl+C` in **Terminal 2** to stop this lab before switching to another project (`serial-bridge` in Terminal 1 can stay running).
 
-## 5. Source Walkthrough (Self-Study Lab)
+## 5. Source Code Walkthrough
 
-This is a **complete runnable self-study lab** — inspect the files below to see how the pattern works end-to-end:
+All files in `projects/12-ai-action-mapping` are complete and ready to run. Inspect the files below to see how the pattern works end-to-end:
 
 - `gateway.ts`: Evaluates active rules against incoming `ClassificationEvent` frames and dispatches bounded LED/LCD/Audio commands.
 - `app/api/rules/route.ts`: Lets the UI inspect, add, or toggle automation rules.

@@ -219,11 +219,11 @@ return Response.json({ ok: ack.ok, status: ack.status });
 - **Title:** `แผนที่การฝึกปฏิบัติทั้ง 18 โปรเจกต์ (180 นาที)`
 - **Columns:** `กลุ่ม`, `Labs`, `รูปแบบการเรียน`
 - **Rows:**
-  - `Core Coding Labs` | `01, 02, 04, 07` | `เติมโค้ด TODO(student) ใน main.ts / route.ts / TSX`
+  - `Core Coding Labs` | `01, 02, 04, 07` | `ศึกษาและปรับแต่ง main.ts / route.ts / TSX`
   - `AI Coding Labs` | `10, 11` | `แสดงผล 0x2E Motion & Speech AI Live`
   - `Capstone` | `15` | `รวม Full-Stack Console + SQLite`
   - `Self-Study Labs` | `03, 05, 06, 08, 09, 12–14, 16–18` | `รันศึกษา Architecture และ Code Walkthrough`
-- **Caption:** `ทุก Lab มีเฉลยสมบูรณ์ที่รันเทียบได้ทันทีในโฟลเดอร์ solutions/`
+- **Caption:** `ทุก Lab ใน projects/ พร้อมรันสมบูรณ์ทันทีบนฮาร์ดแวร์จริง`
 - **Speaker Notes:** ในเวลา 3 ชั่วโมง เราจะเน้นเขียนโค้ดจริงใน 7 Labs หลัก ส่วนอีก 11 Labs สามารถรันและศึกษาเพิ่มเติมได้ทันทีครับ
 
 ### Slide 23 — Quiz: ทบทวนความเข้าใจ

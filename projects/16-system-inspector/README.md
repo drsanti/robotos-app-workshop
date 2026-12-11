@@ -48,7 +48,7 @@ probe.ts / CLI     ROBOTOS Mesh (:7447)     serial-bridge       robotos ui (:478
 
 ## 4. Step-by-Step Setup & How to Run (Follow Exactly)
 
-> You are viewing the **student project** in `projects/16-system-inspector` (the complete reference solution is in `solutions/16-system-inspector`).
+> Complete runnable project in `projects/16-system-inspector`.
 
 > **Before you start:**
 > - Confirm your board is flashed with **`robotos-fw/0.4.1-rc1`** (Protocol `v3`).
@@ -142,9 +142,9 @@ robotos ui --port 4789
 
 - Press `Ctrl+C` in **Terminal 2** to stop this lab before switching to another project (`serial-bridge` in Terminal 1 can stay running).
 
-## 5. Source Walkthrough (Self-Study Lab)
+## 5. Source Code Walkthrough
 
-This is a **complete runnable self-study lab** — inspect the files below to see how the pattern works end-to-end:
+All files in `projects/16-system-inspector` are complete and ready to run. Inspect the files below to see how the pattern works end-to-end:
 
 - `probe.ts`: Connects to the ROBOTOS mesh, prints discovered nodes/topics, and reports live message cadence.
 

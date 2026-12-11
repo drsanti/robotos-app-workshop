@@ -45,7 +45,7 @@ Next.js UI      POST /api/audio      gateway.ts          ES3C28P
 
 ## 4. Step-by-Step Setup & How to Run (Follow Exactly)
 
-> You are viewing the **student project** in `projects/07-remote-audio-control` (the complete reference solution is in `solutions/07-remote-audio-control`).
+> Complete runnable project in `projects/07-remote-audio-control`.
 
 > **Before you start:**
 > - Confirm your board is flashed with **`robotos-fw/0.4.1-rc1`** (Protocol `v3`).
@@ -141,10 +141,9 @@ robotos ui --port 4789
 
 - Press `Ctrl+C` in **Terminal 2** to stop this lab before switching to another project (`serial-bridge` in Terminal 1 can stay running).
 
-## 5. Coding Task & Source Walkthrough
+## 5. Source Code Walkthrough
 
-- **Your task:** Edit `app/api/audio/route.ts` (`TODO(student)` around lines 7–11: validate bounded audio payload and dispatch `WaveCmd` via gateway).
-- **Reference solution:** See `solutions/07-remote-audio-control` if you need a working comparison.
+All files in `projects/07-remote-audio-control` are complete and ready to run. Inspect the files below to see how the pattern works end-to-end:
 
 - `app/api/audio/route.ts`: Validates tone parameters (`freq`, `duration`, `amp`) or `stop` action and calls `gateway.ts`.
 - `gateway.ts`: Sends `WaveCmd (0x83)` and awaits `CmdAck`.

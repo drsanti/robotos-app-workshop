@@ -52,7 +52,7 @@ ESP32-S3        serial-bridge        device-gateway         main.ts (CLI)
 
 ## 4. Step-by-Step Setup & How to Run (Follow Exactly)
 
-> You are viewing the **student project** in `projects/01-device-connection` (the complete reference solution is in `solutions/01-device-connection`).
+> Complete runnable project in `projects/01-device-connection`.
 
 > **Before you start:**
 > - Confirm your board is flashed with **`robotos-fw/0.4.1-rc1`** (Protocol `v3`).
@@ -146,10 +146,9 @@ robotos ui --port 4789
 
 - Press `Ctrl+C` in **Terminal 2** to stop this lab before switching to another project (`serial-bridge` in Terminal 1 can stay running).
 
-## 5. Coding Task & Source Walkthrough
+## 5. Source Code Walkthrough
 
-- **Your task:** Edit `main.ts` (`TODO(student)` around line 13: add a capability-appropriate subscriber and format real telemetry fields).
-- **Reference solution:** See `solutions/01-device-connection` if you need a working comparison.
+All files in `projects/01-device-connection` are complete and ready to run. Inspect the files below to see how the pattern works end-to-end:
 
 - `main.ts`: Creates a gateway client, subscribes to telemetry updates, prints `BoardInfo` and `BatteryStatus`, and cleanly shuts down on `SIGINT` (`Ctrl+C`).
 - `@robotos-workshop/device-gateway`: Wraps the ROBOTOS TypeScript SDK + native FFI so your app receives typed JS objects.
