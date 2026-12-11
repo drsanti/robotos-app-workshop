@@ -9,6 +9,5 @@ coverage/
 *.db-wal
 *.db-shm
 .data/
-.host-bundle/
 *.log
 .DS_Store

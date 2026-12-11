@@ -1,0 +1,55 @@
+syntax = "proto3";
+package robotos.coordinates.v1;
+
+// Immutable, self-reported coordinate metadata (ADR 0029), not a TF pose.
+message AxisConvention {
+  uint32 version = 1;
+  string up_axis = 2;
+  string forward_axis = 3; // empty when heading is undefined
+  string definition_hash = 4;
+  string handedness = 5;
+  string length_unit = 6;
+  string angle_unit = 7;
+}
+message FrameDescriptor {
+  uint32 domain = 1;
+  string namespace = 2;
+  string authority = 3; // declaring node UUID
+  string frame_id = 4;
+  AxisConvention convention = 5;
+  string source = 6;
+}
+message NodeAxesRequest {
+  string frame_id = 1; // empty lists all declared frames
+}
+message NodeAxesResponse {
+  uint32 version = 1;
+  string node_uuid = 2;
+  uint32 domain = 3;
+  string namespace = 4;
+  AxisConvention default_convention = 5;
+  repeated FrameDescriptor frames = 6;
+  uint64 revision = 7;
+  string default_source = 8;
+  repeated PublisherFrames publishers = 9;
+}
+
+// Reference to a node-owned immutable declaration; resolve through /{authority}/_axes.
+message FrameReference {
+  uint32 domain = 1;
+  string namespace = 2;
+  string authority = 3;
+  string frame_id = 4;
+  string definition_hash = 5;
+}
+// Schema-defined semantic quantity role, not an arbitrary reflective field path.
+message FrameBinding {
+  string quantity = 1;
+  FrameReference frame = 2;
+}
+// Frozen for (authority UUID, topic, schema) even after the last publisher drops.
+message PublisherFrames {
+  string topic = 1;
+  string schema_id = 2;
+  repeated FrameBinding bindings = 3;
+}

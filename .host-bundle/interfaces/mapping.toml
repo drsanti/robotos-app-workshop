@@ -1,0 +1,179 @@
+# robotos ↔ ROS 2 schema mapping registry (ADR 0022).
+# Every entry is explicit; unmapped fields are dropped with a
+# counted warning. `conv` adapters live in robotos-ros2's convert.
+registry_version = 1
+
+[[map]]
+robotos = "robotos.sensor.v1.Imu"
+ros2    = "sensor_msgs/msg/Imu"
+ros_distro_min = "humble"
+converter = "imu"                     # crates/robotos-ros2/src/convert.rs::imu
+fields = [
+  { from = "timestamp_ns",      to = "header.stamp", conv = "ns_to_time" },
+  { from = "frame_id",          to = "header.frame_id" },
+  { from = "acceleration",      to = "linear_acceleration" },
+  { from = "angular_velocity",  to = "angular_velocity" },
+]
+synthetic = [
+  # orientation: robotos Imu has none → identity + cov[0]=-1
+  # (ROS "no orientation data" convention)
+  { field = "orientation_covariance[0]", value = "-1" },
+]
+units = { acceleration = "m/s^2", angular_velocity = "rad/s" }
+
+[[map]]
+robotos = "robotos.nav.v1.Odometry"
+ros2    = "nav_msgs/msg/Odometry"
+ros_distro_min = "humble"
+converter = "odometry"
+fields = [
+  { from = "timestamp_ns",      to = "header.stamp", conv = "ns_to_time" },
+  { from = "frame_id",          to = "header.frame_id" },
+  { from = "child_frame_id",    to = "child_frame_id" },
+  { from = "pose",              to = "pose" },
+  { from = "pose_covariance",   to = "pose_covariance", conv = "cov36" },
+  { from = "twist",             to = "twist" },
+  { from = "twist_covariance",  to = "twist_covariance", conv = "cov36" },
+]
+units = { "pose.position" = "m", "twist.linear" = "m/s", "twist.angular" = "rad/s" }
+
+[[map]]
+robotos = "robotos.tf.v1.TfMessage"
+ros2    = "tf2_msgs/msg/TFMessage"
+ros_distro_min = "humble"
+converter = "tf"
+fields = [
+  { from = "transforms[].timestamp_ns",   to = "transforms[].header.stamp", conv = "ns_to_time" },
+  { from = "transforms[].frame_id",       to = "transforms[].header.frame_id" },
+  { from = "transforms[].child_frame_id", to = "transforms[].child_frame_id" },
+  { from = "transforms[].transform",      to = "transforms[].transform" },
+]
+
+[[map]]
+robotos = "robotos.sensor.v1.LaserScan"
+ros2    = "sensor_msgs/msg/LaserScan"
+ros_distro_min = "humble"
+converter = "laser_scan"
+fields = [
+  { from = "timestamp_ns",     to = "header.stamp", conv = "ns_to_time" },
+  { from = "frame_id",         to = "header.frame_id" },
+  { from = "angle_min",        to = "angle_min" },
+  { from = "angle_max",        to = "angle_max" },
+  { from = "angle_increment",  to = "angle_increment" },
+  { from = "time_increment",   to = "time_increment" },
+  { from = "scan_time",        to = "scan_time" },
+  { from = "range_min",        to = "range_min" },
+  { from = "range_max",        to = "range_max" },
+  { from = "ranges",           to = "ranges" },
+  { from = "intensities",      to = "intensities" },
+]
+units = { angles = "rad", ranges = "m", times = "s" }
+
+[[map]]
+robotos = "robotos.viz.v1.Marker"
+ros2    = "visualization_msgs/msg/Marker"
+ros_distro_min = "humble"
+converter = "marker"
+fields = [
+  { from = "timestamp_ns",      to = "header.stamp", conv = "ns_to_time" },
+  { from = "frame_id",          to = "header.frame_id" },
+  { from = "ns",                to = "ns" },
+  { from = "id",                to = "id" },
+  { from = "type",              to = "type", conv = "enum_passthrough" },
+  { from = "action",            to = "action", conv = "enum_passthrough" },
+  { from = "pose",              to = "pose" },
+  { from = "scale",             to = "scale" },
+  { from = "color",             to = "color" },
+  { from = "lifetime_ns",       to = "lifetime", conv = "ns_to_time" },
+  { from = "frame_locked",      to = "frame_locked" },
+  { from = "points[]",          to = "points[]" },
+  { from = "colors[]",          to = "colors[]" },
+  { from = "text",              to = "text" },
+  { from = "mesh_resource",     to = "mesh_resource" },
+  { from = "mesh_use_embedded_materials", to = "mesh_use_embedded_materials" },
+]
+units = { lifetime_ns = "ns", "scale" = "m" }
+
+[[map]]
+robotos = "robotos.viz.v1.MarkerArray"
+ros2    = "visualization_msgs/msg/MarkerArray"
+ros_distro_min = "humble"
+converter = "marker_array"
+fields = [
+  { from = "markers[]", to = "markers[]", conv = "marker" },
+]
+
+# Reverse-direction entry — ROS 2 `cmd_vel` into robotos.
+# direction = "both" (default) | "to_ros" | "from_ros"
+[[map]]
+robotos = "robotos.geometry.v1.Twist"
+ros2    = "geometry_msgs/msg/Twist"
+ros_distro_min = "humble"
+converter = "twist"
+direction = "both"
+command = true                  # a command topic — gated by --allow-commands
+fields = [
+  { from = "linear",  to = "linear" },
+  { from = "angular", to = "angular" },
+]
+units = { linear = "m/s", angular = "rad/s" }
+
+[[map]]
+robotos = "robotos.sensor.v1.JointState"
+ros2    = "sensor_msgs/msg/JointState"
+ros_distro_min = "humble"
+converter = "joint_state"
+fields = [
+  { from = "timestamp_ns", to = "header.stamp", conv = "ns_to_time" },
+  { from = "frame_id",     to = "header.frame_id" },
+  { from = "name[]",       to = "name[]" },
+  { from = "position[]",   to = "position[]" },
+  { from = "velocity[]",   to = "velocity[]" },
+  { from = "effort[]",     to = "effort[]" },
+]
+units = { position = "rad|m", velocity = "rad/s|m/s", effort = "Nm|N" }
+
+[[map]]
+robotos = "robotos.sensor.v1.PointCloud2"
+ros2    = "sensor_msgs/msg/PointCloud2"
+ros_distro_min = "humble"
+converter = "point_cloud"
+fields = [
+  { from = "timestamp_ns",   to = "header.stamp", conv = "ns_to_time" },
+  { from = "frame_id",       to = "header.frame_id" },
+  { from = "height",         to = "height" },
+  { from = "width",          to = "width" },
+  { from = "fields[]",       to = "fields[]" },
+  { from = "is_bigendian",   to = "is_bigendian" },
+  { from = "point_step",     to = "point_step" },
+  { from = "row_step",       to = "row_step" },
+  { from = "data",           to = "data" },
+  { from = "is_dense",       to = "is_dense" },
+]
+
+[[map]]
+robotos = "robotos.nav.v1.Path"
+ros2    = "nav_msgs/msg/Path"
+ros_distro_min = "humble"
+converter = "path"
+fields = [
+  { from = "timestamp_ns",            to = "header.stamp", conv = "ns_to_time" },
+  { from = "frame_id",                to = "header.frame_id" },
+  { from = "poses[]",                 to = "poses[]" },
+]
+
+# Bridged services (INT-009): ROS client → robotos service.
+# DDS envelope topics rq/<svc>Request + rr/<svc>Reply are derived
+# from the robotos name.
+
+[[service]]
+robotos   = "/robot/01/dock"
+ros2      = "std_srvs/srv/Trigger"
+req_schema  = "robotos.std.v1.TriggerRequest"
+resp_schema = "robotos.std.v1.TriggerResponse"
+
+[[service]]
+robotos   = "/robot/01/motors_enable"
+ros2      = "std_srvs/srv/SetBool"
+req_schema  = "robotos.std.v1.SetBoolRequest"
+resp_schema = "robotos.std.v1.SetBoolResponse"

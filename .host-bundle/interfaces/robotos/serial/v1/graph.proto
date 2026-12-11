@@ -1,0 +1,113 @@
+// Graph Engine Contract 1.0 (draft) messages — docs/embedded/graph-engine-contract.md §3.
+// Same package and wire rules as serial.proto: canonical proto3 payloads, msg_type alone selects
+// the schema, fields additive-only after freeze. Ids are reserved in serial-bridge-spec.md §4;
+// codegen (prost/nanopb) is wired in with the first engine.
+syntax = "proto3";
+package robotos.serial.v1;
+
+// 0xA0 host→MCU: one chunk of a Graph Image (contract C3.2–C3.4). CmdAck per chunk; the ack of
+// the last chunk carries the result of the image checks (§2.4).
+message GraphLoad {
+  uint32 image_crc = 1;        // CRC32 of the whole image (its identity)
+  uint32 offset = 2;           // must equal the engine's next expected byte; 0 restarts
+  uint32 total = 3;            // image_len
+  bytes chunk = 4;             // <= 512 bytes
+  bool persist = 5;            // store and auto-start at boot (E18)
+}
+
+// 0xA1 host→MCU: control (C3.5, §3.2).
+message GraphCtl {
+  Op op = 1;
+  uint32 image_crc = 2;        // must match the loaded image; 0 = any (STOP/PAUSE/QUERY/ERASE)
+  enum Op {
+    GRAPH_QUERY = 0;           // send GraphStatus now (an empty payload is a harmless query)
+    GRAPH_RUN = 1;
+    GRAPH_STOP = 2;            // node state is gone; the next RUN starts fresh
+    GRAPH_PAUSE = 3;
+    GRAPH_STEP = 4;            // one tick, then paused; from STOPPED it starts the graph
+    GRAPH_RESET = 5;           // node state to start values
+    GRAPH_ERASE = 6;           // forget the stored image
+  }
+}
+
+// 0xA2 host→MCU: live param, input override or event (§3.3, E13/E14).
+message GraphSet {
+  uint32 node = 1;             // node index in the image
+  Kind kind = 2;
+  uint32 index = 3;            // param index (PARAM) or input index (PORT/EVENT), catalog order
+  float value = 4;             // PARAM: number; bool 0/1; choice index; colour 0xRRGGBB
+  bool release = 5;            // PORT: end the override
+  enum Kind {
+    GRAPH_SET_UNSPECIFIED = 0; // refused (E_PARAM)
+    GRAPH_SET_PARAM = 1;
+    GRAPH_SET_PORT = 2;
+    GRAPH_SET_EVENT = 3;
+  }
+}
+
+// 0xA3 host→MCU: replace the active probe slots (C3.6).
+message GraphProbe {
+  repeated GraphProbeSlot slots = 1;   // <= catalog limits.probeSlots (<= 32)
+  uint32 rate_hz = 2;
+  bool enable = 3;
+}
+
+message GraphProbeSlot {
+  uint32 node = 1;
+  uint32 port = 2;
+  bool input = 3;              // false = output port
+}
+
+// 0xA4 host→MCU: ask for one page of the catalog JSON (§4).
+message GraphCatalogReq {
+  uint32 page = 1;
+}
+
+// 0x40 MCU→host: engine state (§3.5, E20). ~1 Hz while loaded, on change, on QUERY.
+message GraphStatus {
+  State state = 1;
+  uint32 image_crc = 2;        // loaded image, 0 = none
+  uint32 graph_hash = 3;       // from the image header
+  uint32 tick = 4;             // ticks run since RUN
+  uint32 tick_hz = 5;
+  uint32 load_pct = 6;         // mean node-run time per tick, % of the period (>100 = overruns)
+  uint32 overruns = 7;
+  repeated GraphNodeError errors = 8;
+  repeated uint32 slowest = 9; // up to 4 node indexes, slowest first
+  uint32 load_crc = 10;        // image being loaded, 0 = none (C3.3)
+  uint32 load_next = 11;       // next expected byte of that image
+  bool persisted = 12;         // a stored image will start at boot
+  uint32 last_load_crc = 13;   // the last finished load (C3.4)
+  sint32 last_load_rc = 14;    // its result: 0 or a §7 code
+  uint32 error_nodes = 15;     // nodes with errors; errors[] lists the 8 lowest indexes
+  enum State {
+    GRAPH_EMPTY = 0;
+    GRAPH_LOADING = 1;
+    GRAPH_STOPPED = 2;
+    GRAPH_RUNNING = 3;
+    GRAPH_PAUSED = 4;
+    GRAPH_ERROR = 5;
+    GRAPH_SAFE_BOOT = 6;
+  }
+}
+
+message GraphNodeError {
+  uint32 node = 1;
+  sint32 code = 2;             // contract §7, e.g. -1101 E_NAN
+  uint32 count = 3;
+}
+
+// 0x41 MCU→host: probe values, one per active slot in slot order (C3.6, E17).
+message GraphProbeData {
+  uint32 image_crc = 1;
+  uint32 tick = 2;
+  repeated float values = 3;   // bool as 0/1; event: last payload, NaN before the first
+}
+
+// 0x42 MCU→host: one page of the catalog JSON (§4, C4.1).
+message GraphCatalog {
+  uint32 page = 1;
+  uint32 pages = 2;
+  uint32 crc = 3;              // CRC32 of the whole JSON (= BoardInfo.graph_catalog_crc)
+  bytes json = 4;              // <= 900 bytes of UTF-8 JSON; a cut may split a character
+}
