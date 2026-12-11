@@ -1,8 +1,8 @@
-# 00 — Live Hardware Telemetry & Control via MCP (Claude Desktop, Codex, Cursor)
+# 00 — Live Hardware Telemetry & Control via MCP (Claude Desktop, Codex, Cursor, Antigravity)
 
 ## 1. Project Overview
 
-Connect **AI assistants** (**Claude Desktop**, **OpenAI Codex**, **Cursor**, **Claude Code**) directly to a live **ESP32-S3** board using the **Model Context Protocol (`robotos-mcp`)**. Students will ask an LLM in plain English to read real-time sensor telemetry (IMU, battery, audio levels, parameters) and control physical actuators (RGB LEDs, speaker/buzzer, LCD screen, microphone) with hardware acknowledgement (`ACK`).
+Connect **AI assistants** (**Claude Desktop**, **OpenAI Codex**, **Cursor**, **Claude Code**, **Antigravity**) directly to a live **ESP32-S3** board using the **Model Context Protocol (`robotos-mcp`)**. Students will ask an LLM in plain English to read real-time sensor telemetry (IMU, battery, audio levels, parameters) and control physical actuators (RGB LEDs, speaker/buzzer, LCD screen, microphone) with hardware acknowledgement (`ACK`).
 
 - **Supported Boards:** Both (`ws28p` for IMU/Battery/Button, `es3c28p` for Mic/Audio/LED/Display/Battery)
 - **Required Firmware:** **`robotos-fw/0.4.1-rc1`** (Protocol `v3`)
@@ -103,6 +103,7 @@ This prints exact, copy-paste-ready configuration snippets with the absolute pat
 *(Optional)* Automatically merge the `robotos` server entry into your local config file:
 - **Claude Desktop:** `pnpm run setup-mcp -- --write-claude`
 - **Cursor:** `pnpm run setup-mcp -- --write-cursor`
+- **Antigravity:** `pnpm run setup-mcp -- --write-antigravity`
 
 ### Step 4 — Connect Your AI Client
 
@@ -131,6 +132,13 @@ Paste the `mcpServers.robotos` JSON printed by `pnpm run setup-mcp`, then toggle
 
 #### Option D: Claude Code CLI
 Run the `claude mcp add robotos ...` command printed by `pnpm run setup-mcp`.
+
+#### Option E: Antigravity
+Open your Antigravity MCP config file (or run `pnpm run setup-mcp -- --write-antigravity`):
+- **Windows:** `%USERPROFILE%\.gemini\antigravity\mcp_config.json`
+- **macOS / Linux:** `~/.gemini/antigravity/mcp_config.json`
+
+Paste the `mcpServers.robotos` JSON printed by `pnpm run setup-mcp` (or add it in Antigravity **MCP Servers → Manage → Raw Config**), then reload/reconnect the `robotos` server.
 
 ### Step 5 — Verify the MCP Server (Automated Smoke Test)
 In your second terminal, verify that `robotos-mcp` starts cleanly over stdio and exposes its hardware tools:

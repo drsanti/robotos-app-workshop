@@ -73,6 +73,12 @@ console.log(
 );
 console.log("");
 
+// 5. Antigravity
+const antigravityConfigPath = path.join(os.homedir(), ".gemini", "antigravity", "mcp_config.json");
+console.log(`5) Antigravity (${antigravityConfigPath}):`);
+console.log(JSON.stringify({ mcpServers: { robotos: jsonServerBlock } }, null, 2));
+console.log("");
+
 function mergeJsonConfig(filePath: string) {
   let existing: Record<string, unknown> = {};
   if (fs.existsSync(filePath)) {
@@ -97,4 +103,7 @@ if (process.argv.includes("--write-claude")) {
 }
 if (process.argv.includes("--write-cursor")) {
   mergeJsonConfig(cursorConfigPath);
+}
+if (process.argv.includes("--write-antigravity")) {
+  mergeJsonConfig(antigravityConfigPath);
 }
