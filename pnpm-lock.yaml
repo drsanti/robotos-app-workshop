@@ -76,6 +76,16 @@ importers:
         specifier: ^5.8
         version: 5.9.3
 
+  projects/00-llm-mcp-real-time:
+    dependencies:
+      '@robotos-workshop/device-gateway':
+        specifier: workspace:*
+        version: link:../../packages/device-gateway
+    devDependencies:
+      tsx:
+        specifier: ^4
+        version: 4.23.15
+
   projects/01-device-connection:
     dependencies:
       '@robotos-workshop/device-gateway':

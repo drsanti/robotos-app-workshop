@@ -1,0 +1,16 @@
+{
+  "name": "@robotos-workshop/00-llm-mcp-real-time",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node ../../tools/run-lab.mjs cli main.ts",
+    "setup-mcp": "tsx setup-mcp.ts",
+    "smoke": "tsx smoke-mcp.ts"
+  },
+  "dependencies": {
+    "@robotos-workshop/device-gateway": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4"
+  }
+}
