@@ -23,3 +23,4 @@ This repository is developed and used on both **Windows** and **macOS** (no GitH
   - **Windows**: run `.\tools\package-host-bundle.ps1` → upload `host-bundle-windows-x64.zip` to the GitHub Release tag (`--clobber`).
   - **macOS**: run `./tools/package-host-bundle.sh` → upload `dist/host-bundle-macos-universal.zip` to the GitHub Release tag (`--clobber`).
 - **Manual shell env**: Windows uses `. .\tools\setup-env.ps1`; macOS/Linux uses `source ./tools/setup-env.sh`. `tools/run-lab.mjs` (`pnpm dev`) auto-configures env, `.dll`/`.dylib`, and `serial-bridge` on both OSes.
+- **Machine Handoff**: When switching between Windows and macOS, check `../robotos-studio/docs/MACHINE-HANDOFF.md` (or update it before pushing) and run `git pull --rebase origin main` + `pnpm run fetch-bundle` on arrival.
