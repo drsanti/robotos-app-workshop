@@ -29,6 +29,7 @@ if (!res.ok) {
 const buf = Buffer.from(await res.arrayBuffer());
 fs.writeFileSync(tmpZip, buf);
 
+fs.rmSync(BUNDLE_DIR, { recursive: true, force: true });
 fs.mkdirSync(BUNDLE_DIR, { recursive: true });
 try {
   if (process.platform === "win32") {
@@ -39,6 +40,22 @@ try {
     );
   } else {
     execFileSync("unzip", ["-o", tmpZip, "-d", BUNDLE_DIR], { stdio: "inherit" });
+    const binDir = path.join(BUNDLE_DIR, "bin");
+    if (fs.existsSync(binDir)) {
+      for (const entry of fs.readdirSync(binDir)) {
+        const full = path.join(binDir, entry);
+        if (fs.statSync(full).isFile()) {
+          fs.chmodSync(full, 0o755);
+        }
+      }
+    }
+    if (process.platform === "darwin") {
+      try {
+        execFileSync("xattr", ["-dr", "com.apple.quarantine", BUNDLE_DIR], { stdio: "ignore" });
+      } catch {
+        /* ignore if no quarantine attribute is present */
+      }
+    }
   }
 } finally {
   if (fs.existsSync(tmpZip)) fs.unlinkSync(tmpZip);
