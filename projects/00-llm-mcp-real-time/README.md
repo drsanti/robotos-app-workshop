@@ -73,13 +73,18 @@ User (Natural Language)     Claude / Codex         robotos-mcp          serial-b
 > [!IMPORTANT]
 > Always `cd` into the project directory before running any `pnpm` command.
 
-### Step 1 — Enter the Lab Directory
-Open a terminal and change into this lab folder:
+### Step 1 — Enter the Lab Directory & Install Dependencies
+Open a terminal at the repository root (`robotos-app-workshop`) and change into this lab folder:
 
 ```powershell
-cd D:\CODE\2027\cronos\robotos-app-workshop\projects\00-llm-mcp-real-time
+cd projects\00-llm-mcp-real-time   # (macOS/Linux: cd projects/00-llm-mcp-real-time)
 ```
-*(On macOS/Linux, use the corresponding path to `robotos-app-workshop/projects/00-llm-mcp-real-time`.)*
+
+Install dependencies (run once):
+
+```powershell
+pnpm install
+```
 
 ### Step 2 — Start the Live Telemetry Monitor (`pnpm dev`)
 Plug in your ESP32-S3 board via USB-C and run:
@@ -95,10 +100,10 @@ pnpm dev
 Keep this terminal running so you can watch live telemetry and see every command the AI sends!
 
 ### Step 3 — Generate Your MCP Host Configuration
-Open a **second terminal** in the same lab directory and run:
+Open a **second terminal** at the repository root (`robotos-app-workshop`) and run:
 
 ```powershell
-cd D:\CODE\2027\cronos\robotos-app-workshop\projects\00-llm-mcp-real-time
+cd projects\00-llm-mcp-real-time   # (macOS/Linux: cd projects/00-llm-mcp-real-time)
 pnpm run setup-mcp
 ```
 

@@ -1,7 +1,7 @@
 # Packages approved local ROBOTOS host artifacts into a portable clean-room bundle with SHA-256 manifest.
 param(
-  [string]$RobotosRepo = 'D:\CODE\2027\cronos\robotos',
-  [string]$OutDir = 'D:\CODE\2027\cronos\robotos-app-workshop\.host-bundle'
+  [string]$RobotosRepo = (Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) 'robotos'),
+  [string]$OutDir = (Join-Path (Split-Path $PSScriptRoot -Parent) '.host-bundle')
 )
 $ErrorActionPreference = 'Stop'
 New-Item -ItemType Directory -Force -Path "$OutDir\bin", "$OutDir\lib", "$OutDir\sdk", "$OutDir\interfaces" | Out-Null
