@@ -1,0 +1,24 @@
+# Cross-platform Windows / macOS line-ending policy
+* text=auto eol=lf
+
+# Shell scripts must always use LF so macOS/Linux execute cleanly
+*.sh text eol=lf
+
+# Windows scripts use CRLF
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Binary assets
+*.bin binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.zip binary
+*.exe binary
+*.dll binary
+*.dylib binary
+*.so binary
+*.node binary

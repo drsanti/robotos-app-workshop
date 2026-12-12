@@ -1,6 +1,0 @@
-robotos.serial.v1.GraphLoad.chunk        max_size:512
-robotos.serial.v1.GraphProbe.slots       max_count:32
-robotos.serial.v1.GraphStatus.errors     max_count:8
-robotos.serial.v1.GraphStatus.slowest    max_count:4
-robotos.serial.v1.GraphProbeData.values  max_count:32
-robotos.serial.v1.GraphCatalog.json      max_size:900
